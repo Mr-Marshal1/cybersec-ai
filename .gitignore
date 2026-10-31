@@ -1,0 +1,23 @@
+# Секрети та локальна конфігурація
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Дані та моделі (великі файли не комітимо)
+data/*
+!data/.gitkeep
+ml/artifacts/
+
+# Редактори / ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
