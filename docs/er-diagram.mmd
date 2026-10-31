@@ -1,0 +1,111 @@
+erDiagram
+    users ||--o{ traffic_batches : "створює"
+    users ||--o{ phishing_checks : "подає"
+    users ||--o{ alert_decisions : "ухвалює"
+    users |o--o{ audit_log : "виконує дію"
+    users |o--o{ detection_thresholds : "змінює"
+    ml_models |o--o{ traffic_batches : "обробляє"
+    ml_models |o--o{ phishing_checks : "оцінює"
+    ml_models |o--o{ alerts : "формує"
+    traffic_batches ||--o{ traffic_flows : "містить"
+    traffic_flows |o--o{ alerts : "джерело"
+    phishing_checks |o--o{ alerts : "джерело"
+    alerts ||--o| alert_decisions : "отримує рішення"
+
+    users {
+        int id PK
+        string email UK
+        string full_name
+        string password_hash
+        string role
+        bool is_active
+        datetime created_at
+    }
+    ml_models {
+        int id PK
+        string module
+        string name
+        string version
+        string algorithm
+        json metrics
+        string artifact_path
+        bool is_active
+        datetime created_at
+    }
+    detection_thresholds {
+        int id PK
+        string module UK
+        float low_threshold
+        float high_threshold
+        int updated_by FK
+        datetime updated_at
+    }
+    traffic_batches {
+        int id PK
+        int created_by FK
+        int model_id FK
+        string filename
+        string idempotency_key
+        string status
+        int total_records
+        int anomalies_count
+        text error_message
+        datetime created_at
+        datetime finished_at
+    }
+    traffic_flows {
+        int id PK
+        int batch_id FK
+        string src_ip
+        string dst_ip
+        int dst_port
+        string protocol
+        json features
+        float anomaly_score
+        bool is_anomaly
+        string true_label
+        datetime created_at
+    }
+    phishing_checks {
+        int id PK
+        int created_by FK
+        int model_id FK
+        string input_type
+        text url
+        text email_text
+        float phishing_score
+        string verdict
+        datetime created_at
+    }
+    alerts {
+        int id PK
+        string module
+        string severity
+        string status
+        float score
+        int source_flow_id FK
+        int source_check_id FK
+        int model_id FK
+        string summary
+        string recommended_action
+        bool requires_approval
+        datetime created_at
+        datetime updated_at
+    }
+    alert_decisions {
+        int id PK
+        int alert_id FK
+        int analyst_id FK
+        string decision
+        text comment
+        datetime created_at
+    }
+    audit_log {
+        int id PK
+        int actor_id FK
+        string action
+        string entity_type
+        int entity_id
+        json details
+        datetime created_at
+    }

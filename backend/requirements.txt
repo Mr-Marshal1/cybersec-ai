@@ -1,7 +1,8 @@
 fastapi
 uvicorn[standard]
 sqlalchemy
+alembic
 psycopg2-binary
 pydantic-settings
 pytest
-httpx
+httpx2
