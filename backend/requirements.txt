@@ -4,5 +4,9 @@ sqlalchemy
 alembic
 psycopg2-binary
 pydantic-settings
+email-validator
+python-multipart
+PyJWT
+argon2-cffi
 pytest
 httpx2

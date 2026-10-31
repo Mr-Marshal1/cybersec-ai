@@ -6,7 +6,7 @@
 ## Структура
 
 ```
-backend/    FastAPI, контракт OpenAPI, моделі даних, міграції Alembic, ML-модулі
+backend/    FastAPI, контракт OpenAPI, автентифікація, моделі даних, міграції Alembic, ML-модулі
 frontend/   React (Vite)
 ml/         експерименти та навчання моделей (далі)
 data/       датасети (не потрапляють у Git)
@@ -42,6 +42,25 @@ docker compose run --rm backend alembic upgrade head
 # переглянути таблиці
 docker compose exec db psql -U cyber -d cybersec -c "\dt"
 ```
+
+## Початкові дані та автентифікація
+
+Спершу задайте `ADMIN_EMAIL`, `ADMIN_PASSWORD` і власний `JWT_SECRET` у `.env`, потім:
+
+```powershell
+docker compose run --rm backend python -m app.seed
+```
+
+Створюється адміністратор і початкові пороги Decision Engine (повторний запуск нічого не дублює).
+
+Вхід: у Swagger UI (http://localhost:8000/docs) натисніть **Authorize** і введіть email та пароль.
+Публічної реєстрації немає: нових користувачів створює адміністратор через `POST /api/v1/users`.
+
+| Роль | Можливості |
+|---|---|
+| admin | Усе, включно з керуванням користувачами |
+| analyst | Робота зі сповіщеннями (з наступних кроків) |
+| user | Подання URL і листів на перевірку (з наступних кроків) |
 
 ## Тести backend
 
