@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60
 
+    # Обмеження завантаження файлів із трафіком
+    upload_max_bytes: int = 25 * 1024 * 1024
+    traffic_batch_max_rows: int = 100_000
+
     # Початковий адміністратор (створюється командою python -m app.seed)
     admin_email: str = "admin@example.com"
     admin_password: str = ""  # навмисно без значення за замовчуванням

@@ -20,6 +20,12 @@ def get_db() -> Iterator[Session]:
         db.close()
 
 
+def get_session_factory():
+    """Залежність FastAPI: фабрика сесій для фонових завдань (у них своя сесія, не сесія запиту).
+    У тестах підміняється, щоб фонове завдання працювало з тестовою БД."""
+    return SessionLocal
+
+
 def check_database() -> bool:
     """Повертає True, якщо БД відповідає на простий запит."""
     try:

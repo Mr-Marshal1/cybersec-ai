@@ -59,6 +59,29 @@ def plot_metrics(results: dict, titles: dict, path) -> None:
     _save(fig, path)
 
 
+def plot_tradeoff(grid: list[dict], chosen: dict, path) -> None:
+    """Компроміс для різних пар порогів: навантаження на аналітика ↔ частка пропущених атак."""
+    fig, ax = plt.subplots(figsize=(7.5, 5.5))
+    ax.scatter(
+        [m["manual_intervention_rate"] for m in grid],
+        [m["missed_attack_rate"] for m in grid],
+        s=22, color="tab:gray", alpha=0.6, label="Інші пари порогів",
+    )
+    ax.scatter(
+        [chosen["manual_intervention_rate"]], [chosen["missed_attack_rate"]],
+        s=90, color="tab:red", zorder=3,
+        label=f"Обрані пороги ({chosen['thresholds']['low']} / {chosen['thresholds']['high']})",
+    )
+    ax.set(
+        xlabel="Частка потоків, що потребують участі людини (manual intervention rate)",
+        ylabel="Частка пропущених атак в автоматичній зоні",
+        title="Компроміс: навантаження на аналітика ↔ пропущені атаки",
+    )
+    ax.legend(fontsize=8)
+    ax.grid(alpha=0.3)
+    _save(fig, path)
+
+
 def plot_importance(items: list[dict], path) -> None:
     fig, ax = plt.subplots(figsize=(7, 5))
     names = [item["feature"] for item in items][::-1]

@@ -1,0 +1,1331 @@
+{
+  "created_at": "2026-11-01T20:23:56+00:00",
+  "chosen": {
+    "thresholds": {
+      "low": 0.193,
+      "high": 0.386
+    },
+    "flows": 82332,
+    "zone_counts": {
+      "auto": 21866,
+      "review": 3957,
+      "critical": 56509
+    },
+    "zone_share": {
+      "auto": 0.2656,
+      "review": 0.0481,
+      "critical": 0.6864
+    },
+    "automation_rate": 0.2656,
+    "manual_intervention_rate": 0.7344,
+    "missed_attack_rate": 0.0006,
+    "auto_zone_normal_share": 0.9988,
+    "review_zone_attack_share": 0.0639,
+    "critical_zone_attack_share": 0.7973,
+    "false_alert_share": 0.2507
+  },
+  "initial_seed_thresholds": {
+    "thresholds": {
+      "low": 0.5,
+      "high": 0.8
+    },
+    "flows": 82332,
+    "zone_counts": {
+      "auto": 29507,
+      "review": 10130,
+      "critical": 42695
+    },
+    "zone_share": {
+      "auto": 0.3584,
+      "review": 0.123,
+      "critical": 0.5186
+    },
+    "automation_rate": 0.3584,
+    "manual_intervention_rate": 0.6416,
+    "missed_attack_rate": 0.0174,
+    "auto_zone_normal_share": 0.9733,
+    "review_zone_attack_share": 0.3335,
+    "critical_zone_attack_share": 0.9642,
+    "false_alert_share": 0.1568
+  },
+  "without_ai": {
+    "automation_rate": 0.0,
+    "manual_intervention_rate": 1.0,
+    "comment": "Без автоматизації кожен потік переглядає людина"
+  },
+  "grid": [
+    {
+      "thresholds": {
+        "low": 0.05,
+        "high": 0.3
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 20687,
+        "review": 2917,
+        "critical": 58728
+      },
+      "zone_share": {
+        "auto": 0.2513,
+        "review": 0.0354,
+        "critical": 0.7133
+      },
+      "automation_rate": 0.2513,
+      "manual_intervention_rate": 0.7487,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.0343,
+      "critical_zone_attack_share": 0.7702,
+      "false_alert_share": 0.2646
+    },
+    {
+      "thresholds": {
+        "low": 0.05,
+        "high": 0.386
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 20687,
+        "review": 5136,
+        "critical": 56509
+      },
+      "zone_share": {
+        "auto": 0.2513,
+        "review": 0.0624,
+        "critical": 0.6864
+      },
+      "automation_rate": 0.2513,
+      "manual_intervention_rate": 0.7487,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.0543,
+      "critical_zone_attack_share": 0.7973,
+      "false_alert_share": 0.2646
+    },
+    {
+      "thresholds": {
+        "low": 0.05,
+        "high": 0.4
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 20687,
+        "review": 5554,
+        "critical": 56091
+      },
+      "zone_share": {
+        "auto": 0.2513,
+        "review": 0.0675,
+        "critical": 0.6813
+      },
+      "automation_rate": 0.2513,
+      "manual_intervention_rate": 0.7487,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.0582,
+      "critical_zone_attack_share": 0.8024,
+      "false_alert_share": 0.2646
+    },
+    {
+      "thresholds": {
+        "low": 0.05,
+        "high": 0.5
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 20687,
+        "review": 8820,
+        "critical": 52825
+      },
+      "zone_share": {
+        "auto": 0.2513,
+        "review": 0.1071,
+        "critical": 0.6416
+      },
+      "automation_rate": 0.2513,
+      "manual_intervention_rate": 0.7487,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.0893,
+      "critical_zone_attack_share": 0.8432,
+      "false_alert_share": 0.2646
+    },
+    {
+      "thresholds": {
+        "low": 0.05,
+        "high": 0.6
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 20687,
+        "review": 12053,
+        "critical": 49592
+      },
+      "zone_share": {
+        "auto": 0.2513,
+        "review": 0.1464,
+        "critical": 0.6023
+      },
+      "automation_rate": 0.2513,
+      "manual_intervention_rate": 0.7487,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.1305,
+      "critical_zone_attack_share": 0.8824,
+      "false_alert_share": 0.2646
+    },
+    {
+      "thresholds": {
+        "low": 0.05,
+        "high": 0.7
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 20687,
+        "review": 15464,
+        "critical": 46181
+      },
+      "zone_share": {
+        "auto": 0.2513,
+        "review": 0.1878,
+        "critical": 0.5609
+      },
+      "automation_rate": 0.2513,
+      "manual_intervention_rate": 0.7487,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.1702,
+      "critical_zone_attack_share": 0.9246,
+      "false_alert_share": 0.2646
+    },
+    {
+      "thresholds": {
+        "low": 0.05,
+        "high": 0.8
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 20687,
+        "review": 18950,
+        "critical": 42695
+      },
+      "zone_share": {
+        "auto": 0.2513,
+        "review": 0.2302,
+        "critical": 0.5186
+      },
+      "automation_rate": 0.2513,
+      "manual_intervention_rate": 0.7487,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.2198,
+      "critical_zone_attack_share": 0.9642,
+      "false_alert_share": 0.2646
+    },
+    {
+      "thresholds": {
+        "low": 0.05,
+        "high": 0.9
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 20687,
+        "review": 22917,
+        "critical": 38728
+      },
+      "zone_share": {
+        "auto": 0.2513,
+        "review": 0.2783,
+        "critical": 0.4704
+      },
+      "automation_rate": 0.2513,
+      "manual_intervention_rate": 0.7487,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.3028,
+      "critical_zone_attack_share": 0.9913,
+      "false_alert_share": 0.2646
+    },
+    {
+      "thresholds": {
+        "low": 0.1,
+        "high": 0.3
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21207,
+        "review": 2397,
+        "critical": 58728
+      },
+      "zone_share": {
+        "auto": 0.2576,
+        "review": 0.0291,
+        "critical": 0.7133
+      },
+      "automation_rate": 0.2576,
+      "manual_intervention_rate": 0.7424,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.0413,
+      "critical_zone_attack_share": 0.7702,
+      "false_alert_share": 0.2584
+    },
+    {
+      "thresholds": {
+        "low": 0.1,
+        "high": 0.386
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21207,
+        "review": 4616,
+        "critical": 56509
+      },
+      "zone_share": {
+        "auto": 0.2576,
+        "review": 0.0561,
+        "critical": 0.6864
+      },
+      "automation_rate": 0.2576,
+      "manual_intervention_rate": 0.7424,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.0602,
+      "critical_zone_attack_share": 0.7973,
+      "false_alert_share": 0.2584
+    },
+    {
+      "thresholds": {
+        "low": 0.1,
+        "high": 0.4
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21207,
+        "review": 5034,
+        "critical": 56091
+      },
+      "zone_share": {
+        "auto": 0.2576,
+        "review": 0.0611,
+        "critical": 0.6813
+      },
+      "automation_rate": 0.2576,
+      "manual_intervention_rate": 0.7424,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.064,
+      "critical_zone_attack_share": 0.8024,
+      "false_alert_share": 0.2584
+    },
+    {
+      "thresholds": {
+        "low": 0.1,
+        "high": 0.5
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21207,
+        "review": 8300,
+        "critical": 52825
+      },
+      "zone_share": {
+        "auto": 0.2576,
+        "review": 0.1008,
+        "critical": 0.6416
+      },
+      "automation_rate": 0.2576,
+      "manual_intervention_rate": 0.7424,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.0948,
+      "critical_zone_attack_share": 0.8432,
+      "false_alert_share": 0.2584
+    },
+    {
+      "thresholds": {
+        "low": 0.1,
+        "high": 0.6
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21207,
+        "review": 11533,
+        "critical": 49592
+      },
+      "zone_share": {
+        "auto": 0.2576,
+        "review": 0.1401,
+        "critical": 0.6023
+      },
+      "automation_rate": 0.2576,
+      "manual_intervention_rate": 0.7424,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.1363,
+      "critical_zone_attack_share": 0.8824,
+      "false_alert_share": 0.2584
+    },
+    {
+      "thresholds": {
+        "low": 0.1,
+        "high": 0.7
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21207,
+        "review": 14944,
+        "critical": 46181
+      },
+      "zone_share": {
+        "auto": 0.2576,
+        "review": 0.1815,
+        "critical": 0.5609
+      },
+      "automation_rate": 0.2576,
+      "manual_intervention_rate": 0.7424,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.1761,
+      "critical_zone_attack_share": 0.9246,
+      "false_alert_share": 0.2584
+    },
+    {
+      "thresholds": {
+        "low": 0.1,
+        "high": 0.8
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21207,
+        "review": 18430,
+        "critical": 42695
+      },
+      "zone_share": {
+        "auto": 0.2576,
+        "review": 0.2238,
+        "critical": 0.5186
+      },
+      "automation_rate": 0.2576,
+      "manual_intervention_rate": 0.7424,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.226,
+      "critical_zone_attack_share": 0.9642,
+      "false_alert_share": 0.2584
+    },
+    {
+      "thresholds": {
+        "low": 0.1,
+        "high": 0.9
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21207,
+        "review": 22397,
+        "critical": 38728
+      },
+      "zone_share": {
+        "auto": 0.2576,
+        "review": 0.272,
+        "critical": 0.4704
+      },
+      "automation_rate": 0.2576,
+      "manual_intervention_rate": 0.7424,
+      "missed_attack_rate": 0.0,
+      "auto_zone_normal_share": 1.0,
+      "review_zone_attack_share": 0.3098,
+      "critical_zone_attack_share": 0.9913,
+      "false_alert_share": 0.2584
+    },
+    {
+      "thresholds": {
+        "low": 0.193,
+        "high": 0.3
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21866,
+        "review": 1738,
+        "critical": 58728
+      },
+      "zone_share": {
+        "auto": 0.2656,
+        "review": 0.0211,
+        "critical": 0.7133
+      },
+      "automation_rate": 0.2656,
+      "manual_intervention_rate": 0.7344,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9988,
+      "review_zone_attack_share": 0.0426,
+      "critical_zone_attack_share": 0.7702,
+      "false_alert_share": 0.2507
+    },
+    {
+      "thresholds": {
+        "low": 0.193,
+        "high": 0.386
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21866,
+        "review": 3957,
+        "critical": 56509
+      },
+      "zone_share": {
+        "auto": 0.2656,
+        "review": 0.0481,
+        "critical": 0.6864
+      },
+      "automation_rate": 0.2656,
+      "manual_intervention_rate": 0.7344,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9988,
+      "review_zone_attack_share": 0.0639,
+      "critical_zone_attack_share": 0.7973,
+      "false_alert_share": 0.2507
+    },
+    {
+      "thresholds": {
+        "low": 0.193,
+        "high": 0.4
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21866,
+        "review": 4375,
+        "critical": 56091
+      },
+      "zone_share": {
+        "auto": 0.2656,
+        "review": 0.0531,
+        "critical": 0.6813
+      },
+      "automation_rate": 0.2656,
+      "manual_intervention_rate": 0.7344,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9988,
+      "review_zone_attack_share": 0.0679,
+      "critical_zone_attack_share": 0.8024,
+      "false_alert_share": 0.2507
+    },
+    {
+      "thresholds": {
+        "low": 0.193,
+        "high": 0.5
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21866,
+        "review": 7641,
+        "critical": 52825
+      },
+      "zone_share": {
+        "auto": 0.2656,
+        "review": 0.0928,
+        "critical": 0.6416
+      },
+      "automation_rate": 0.2656,
+      "manual_intervention_rate": 0.7344,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9988,
+      "review_zone_attack_share": 0.0997,
+      "critical_zone_attack_share": 0.8432,
+      "false_alert_share": 0.2507
+    },
+    {
+      "thresholds": {
+        "low": 0.193,
+        "high": 0.6
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21866,
+        "review": 10874,
+        "critical": 49592
+      },
+      "zone_share": {
+        "auto": 0.2656,
+        "review": 0.1321,
+        "critical": 0.6023
+      },
+      "automation_rate": 0.2656,
+      "manual_intervention_rate": 0.7344,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9988,
+      "review_zone_attack_share": 0.1423,
+      "critical_zone_attack_share": 0.8824,
+      "false_alert_share": 0.2507
+    },
+    {
+      "thresholds": {
+        "low": 0.193,
+        "high": 0.7
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21866,
+        "review": 14285,
+        "critical": 46181
+      },
+      "zone_share": {
+        "auto": 0.2656,
+        "review": 0.1735,
+        "critical": 0.5609
+      },
+      "automation_rate": 0.2656,
+      "manual_intervention_rate": 0.7344,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9988,
+      "review_zone_attack_share": 0.1824,
+      "critical_zone_attack_share": 0.9246,
+      "false_alert_share": 0.2507
+    },
+    {
+      "thresholds": {
+        "low": 0.193,
+        "high": 0.8
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21866,
+        "review": 17771,
+        "critical": 42695
+      },
+      "zone_share": {
+        "auto": 0.2656,
+        "review": 0.2158,
+        "critical": 0.5186
+      },
+      "automation_rate": 0.2656,
+      "manual_intervention_rate": 0.7344,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9988,
+      "review_zone_attack_share": 0.233,
+      "critical_zone_attack_share": 0.9642,
+      "false_alert_share": 0.2507
+    },
+    {
+      "thresholds": {
+        "low": 0.193,
+        "high": 0.9
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21866,
+        "review": 21738,
+        "critical": 38728
+      },
+      "zone_share": {
+        "auto": 0.2656,
+        "review": 0.264,
+        "critical": 0.4704
+      },
+      "automation_rate": 0.2656,
+      "manual_intervention_rate": 0.7344,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9988,
+      "review_zone_attack_share": 0.3181,
+      "critical_zone_attack_share": 0.9913,
+      "false_alert_share": 0.2507
+    },
+    {
+      "thresholds": {
+        "low": 0.2,
+        "high": 0.3
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21942,
+        "review": 1662,
+        "critical": 58728
+      },
+      "zone_share": {
+        "auto": 0.2665,
+        "review": 0.0202,
+        "critical": 0.7133
+      },
+      "automation_rate": 0.2665,
+      "manual_intervention_rate": 0.7335,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9987,
+      "review_zone_attack_share": 0.0427,
+      "critical_zone_attack_share": 0.7702,
+      "false_alert_share": 0.2498
+    },
+    {
+      "thresholds": {
+        "low": 0.2,
+        "high": 0.386
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21942,
+        "review": 3881,
+        "critical": 56509
+      },
+      "zone_share": {
+        "auto": 0.2665,
+        "review": 0.0471,
+        "critical": 0.6864
+      },
+      "automation_rate": 0.2665,
+      "manual_intervention_rate": 0.7335,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9987,
+      "review_zone_attack_share": 0.0644,
+      "critical_zone_attack_share": 0.7973,
+      "false_alert_share": 0.2498
+    },
+    {
+      "thresholds": {
+        "low": 0.2,
+        "high": 0.4
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21942,
+        "review": 4299,
+        "critical": 56091
+      },
+      "zone_share": {
+        "auto": 0.2665,
+        "review": 0.0522,
+        "critical": 0.6813
+      },
+      "automation_rate": 0.2665,
+      "manual_intervention_rate": 0.7335,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9987,
+      "review_zone_attack_share": 0.0684,
+      "critical_zone_attack_share": 0.8024,
+      "false_alert_share": 0.2498
+    },
+    {
+      "thresholds": {
+        "low": 0.2,
+        "high": 0.5
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21942,
+        "review": 7565,
+        "critical": 52825
+      },
+      "zone_share": {
+        "auto": 0.2665,
+        "review": 0.0919,
+        "critical": 0.6416
+      },
+      "automation_rate": 0.2665,
+      "manual_intervention_rate": 0.7335,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9987,
+      "review_zone_attack_share": 0.1003,
+      "critical_zone_attack_share": 0.8432,
+      "false_alert_share": 0.2498
+    },
+    {
+      "thresholds": {
+        "low": 0.2,
+        "high": 0.6
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21942,
+        "review": 10798,
+        "critical": 49592
+      },
+      "zone_share": {
+        "auto": 0.2665,
+        "review": 0.1312,
+        "critical": 0.6023
+      },
+      "automation_rate": 0.2665,
+      "manual_intervention_rate": 0.7335,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9987,
+      "review_zone_attack_share": 0.143,
+      "critical_zone_attack_share": 0.8824,
+      "false_alert_share": 0.2498
+    },
+    {
+      "thresholds": {
+        "low": 0.2,
+        "high": 0.7
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21942,
+        "review": 14209,
+        "critical": 46181
+      },
+      "zone_share": {
+        "auto": 0.2665,
+        "review": 0.1726,
+        "critical": 0.5609
+      },
+      "automation_rate": 0.2665,
+      "manual_intervention_rate": 0.7335,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9987,
+      "review_zone_attack_share": 0.1832,
+      "critical_zone_attack_share": 0.9246,
+      "false_alert_share": 0.2498
+    },
+    {
+      "thresholds": {
+        "low": 0.2,
+        "high": 0.8
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21942,
+        "review": 17695,
+        "critical": 42695
+      },
+      "zone_share": {
+        "auto": 0.2665,
+        "review": 0.2149,
+        "critical": 0.5186
+      },
+      "automation_rate": 0.2665,
+      "manual_intervention_rate": 0.7335,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9987,
+      "review_zone_attack_share": 0.2338,
+      "critical_zone_attack_share": 0.9642,
+      "false_alert_share": 0.2498
+    },
+    {
+      "thresholds": {
+        "low": 0.2,
+        "high": 0.9
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 21942,
+        "review": 21662,
+        "critical": 38728
+      },
+      "zone_share": {
+        "auto": 0.2665,
+        "review": 0.2631,
+        "critical": 0.4704
+      },
+      "automation_rate": 0.2665,
+      "manual_intervention_rate": 0.7335,
+      "missed_attack_rate": 0.0006,
+      "auto_zone_normal_share": 0.9987,
+      "review_zone_attack_share": 0.319,
+      "critical_zone_attack_share": 0.9913,
+      "false_alert_share": 0.2498
+    },
+    {
+      "thresholds": {
+        "low": 0.3,
+        "high": 0.386
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 23604,
+        "review": 2219,
+        "critical": 56509
+      },
+      "zone_share": {
+        "auto": 0.2867,
+        "review": 0.027,
+        "critical": 0.6864
+      },
+      "automation_rate": 0.2867,
+      "manual_intervention_rate": 0.7133,
+      "missed_attack_rate": 0.0022,
+      "auto_zone_normal_share": 0.9958,
+      "review_zone_attack_share": 0.0807,
+      "critical_zone_attack_share": 0.7973,
+      "false_alert_share": 0.2298
+    },
+    {
+      "thresholds": {
+        "low": 0.3,
+        "high": 0.4
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 23604,
+        "review": 2637,
+        "critical": 56091
+      },
+      "zone_share": {
+        "auto": 0.2867,
+        "review": 0.032,
+        "critical": 0.6813
+      },
+      "automation_rate": 0.2867,
+      "manual_intervention_rate": 0.7133,
+      "missed_attack_rate": 0.0022,
+      "auto_zone_normal_share": 0.9958,
+      "review_zone_attack_share": 0.0846,
+      "critical_zone_attack_share": 0.8024,
+      "false_alert_share": 0.2298
+    },
+    {
+      "thresholds": {
+        "low": 0.3,
+        "high": 0.5
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 23604,
+        "review": 5903,
+        "critical": 52825
+      },
+      "zone_share": {
+        "auto": 0.2867,
+        "review": 0.0717,
+        "critical": 0.6416
+      },
+      "automation_rate": 0.2867,
+      "manual_intervention_rate": 0.7133,
+      "missed_attack_rate": 0.0022,
+      "auto_zone_normal_share": 0.9958,
+      "review_zone_attack_share": 0.1166,
+      "critical_zone_attack_share": 0.8432,
+      "false_alert_share": 0.2298
+    },
+    {
+      "thresholds": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 23604,
+        "review": 9136,
+        "critical": 49592
+      },
+      "zone_share": {
+        "auto": 0.2867,
+        "review": 0.111,
+        "critical": 0.6023
+      },
+      "automation_rate": 0.2867,
+      "manual_intervention_rate": 0.7133,
+      "missed_attack_rate": 0.0022,
+      "auto_zone_normal_share": 0.9958,
+      "review_zone_attack_share": 0.1612,
+      "critical_zone_attack_share": 0.8824,
+      "false_alert_share": 0.2298
+    },
+    {
+      "thresholds": {
+        "low": 0.3,
+        "high": 0.7
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 23604,
+        "review": 12547,
+        "critical": 46181
+      },
+      "zone_share": {
+        "auto": 0.2867,
+        "review": 0.1524,
+        "critical": 0.5609
+      },
+      "automation_rate": 0.2867,
+      "manual_intervention_rate": 0.7133,
+      "missed_attack_rate": 0.0022,
+      "auto_zone_normal_share": 0.9958,
+      "review_zone_attack_share": 0.2018,
+      "critical_zone_attack_share": 0.9246,
+      "false_alert_share": 0.2298
+    },
+    {
+      "thresholds": {
+        "low": 0.3,
+        "high": 0.8
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 23604,
+        "review": 16033,
+        "critical": 42695
+      },
+      "zone_share": {
+        "auto": 0.2867,
+        "review": 0.1947,
+        "critical": 0.5186
+      },
+      "automation_rate": 0.2867,
+      "manual_intervention_rate": 0.7133,
+      "missed_attack_rate": 0.0022,
+      "auto_zone_normal_share": 0.9958,
+      "review_zone_attack_share": 0.2536,
+      "critical_zone_attack_share": 0.9642,
+      "false_alert_share": 0.2298
+    },
+    {
+      "thresholds": {
+        "low": 0.3,
+        "high": 0.9
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 23604,
+        "review": 20000,
+        "critical": 38728
+      },
+      "zone_share": {
+        "auto": 0.2867,
+        "review": 0.2429,
+        "critical": 0.4704
+      },
+      "automation_rate": 0.2867,
+      "manual_intervention_rate": 0.7133,
+      "missed_attack_rate": 0.0022,
+      "auto_zone_normal_share": 0.9958,
+      "review_zone_attack_share": 0.342,
+      "critical_zone_attack_share": 0.9913,
+      "false_alert_share": 0.2298
+    },
+    {
+      "thresholds": {
+        "low": 0.4,
+        "high": 0.5
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 26241,
+        "review": 3266,
+        "critical": 52825
+      },
+      "zone_share": {
+        "auto": 0.3187,
+        "review": 0.0397,
+        "critical": 0.6416
+      },
+      "automation_rate": 0.3187,
+      "manual_intervention_rate": 0.6813,
+      "missed_attack_rate": 0.0071,
+      "auto_zone_normal_share": 0.9877,
+      "review_zone_attack_share": 0.1424,
+      "critical_zone_attack_share": 0.8432,
+      "false_alert_share": 0.1976
+    },
+    {
+      "thresholds": {
+        "low": 0.4,
+        "high": 0.6
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 26241,
+        "review": 6499,
+        "critical": 49592
+      },
+      "zone_share": {
+        "auto": 0.3187,
+        "review": 0.0789,
+        "critical": 0.6023
+      },
+      "automation_rate": 0.3187,
+      "manual_intervention_rate": 0.6813,
+      "missed_attack_rate": 0.0071,
+      "auto_zone_normal_share": 0.9877,
+      "review_zone_attack_share": 0.1923,
+      "critical_zone_attack_share": 0.8824,
+      "false_alert_share": 0.1976
+    },
+    {
+      "thresholds": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 26241,
+        "review": 9910,
+        "critical": 46181
+      },
+      "zone_share": {
+        "auto": 0.3187,
+        "review": 0.1204,
+        "critical": 0.5609
+      },
+      "automation_rate": 0.3187,
+      "manual_intervention_rate": 0.6813,
+      "missed_attack_rate": 0.0071,
+      "auto_zone_normal_share": 0.9877,
+      "review_zone_attack_share": 0.233,
+      "critical_zone_attack_share": 0.9246,
+      "false_alert_share": 0.1976
+    },
+    {
+      "thresholds": {
+        "low": 0.4,
+        "high": 0.8
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 26241,
+        "review": 13396,
+        "critical": 42695
+      },
+      "zone_share": {
+        "auto": 0.3187,
+        "review": 0.1627,
+        "critical": 0.5186
+      },
+      "automation_rate": 0.3187,
+      "manual_intervention_rate": 0.6813,
+      "missed_attack_rate": 0.0071,
+      "auto_zone_normal_share": 0.9877,
+      "review_zone_attack_share": 0.2869,
+      "critical_zone_attack_share": 0.9642,
+      "false_alert_share": 0.1976
+    },
+    {
+      "thresholds": {
+        "low": 0.4,
+        "high": 0.9
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 26241,
+        "review": 17363,
+        "critical": 38728
+      },
+      "zone_share": {
+        "auto": 0.3187,
+        "review": 0.2109,
+        "critical": 0.4704
+      },
+      "automation_rate": 0.3187,
+      "manual_intervention_rate": 0.6813,
+      "missed_attack_rate": 0.0071,
+      "auto_zone_normal_share": 0.9877,
+      "review_zone_attack_share": 0.3811,
+      "critical_zone_attack_share": 0.9913,
+      "false_alert_share": 0.1976
+    },
+    {
+      "thresholds": {
+        "low": 0.5,
+        "high": 0.6
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 29507,
+        "review": 3233,
+        "critical": 49592
+      },
+      "zone_share": {
+        "auto": 0.3584,
+        "review": 0.0393,
+        "critical": 0.6023
+      },
+      "automation_rate": 0.3584,
+      "manual_intervention_rate": 0.6416,
+      "missed_attack_rate": 0.0174,
+      "auto_zone_normal_share": 0.9733,
+      "review_zone_attack_share": 0.2428,
+      "critical_zone_attack_share": 0.8824,
+      "false_alert_share": 0.1568
+    },
+    {
+      "thresholds": {
+        "low": 0.5,
+        "high": 0.7
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 29507,
+        "review": 6644,
+        "critical": 46181
+      },
+      "zone_share": {
+        "auto": 0.3584,
+        "review": 0.0807,
+        "critical": 0.5609
+      },
+      "automation_rate": 0.3584,
+      "manual_intervention_rate": 0.6416,
+      "missed_attack_rate": 0.0174,
+      "auto_zone_normal_share": 0.9733,
+      "review_zone_attack_share": 0.2775,
+      "critical_zone_attack_share": 0.9246,
+      "false_alert_share": 0.1568
+    },
+    {
+      "thresholds": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 29507,
+        "review": 10130,
+        "critical": 42695
+      },
+      "zone_share": {
+        "auto": 0.3584,
+        "review": 0.123,
+        "critical": 0.5186
+      },
+      "automation_rate": 0.3584,
+      "manual_intervention_rate": 0.6416,
+      "missed_attack_rate": 0.0174,
+      "auto_zone_normal_share": 0.9733,
+      "review_zone_attack_share": 0.3335,
+      "critical_zone_attack_share": 0.9642,
+      "false_alert_share": 0.1568
+    },
+    {
+      "thresholds": {
+        "low": 0.5,
+        "high": 0.9
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 29507,
+        "review": 14097,
+        "critical": 38728
+      },
+      "zone_share": {
+        "auto": 0.3584,
+        "review": 0.1712,
+        "critical": 0.4704
+      },
+      "automation_rate": 0.3584,
+      "manual_intervention_rate": 0.6416,
+      "missed_attack_rate": 0.0174,
+      "auto_zone_normal_share": 0.9733,
+      "review_zone_attack_share": 0.4364,
+      "critical_zone_attack_share": 0.9913,
+      "false_alert_share": 0.1568
+    },
+    {
+      "thresholds": {
+        "low": 0.6,
+        "high": 0.7
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 32740,
+        "review": 3411,
+        "critical": 46181
+      },
+      "zone_share": {
+        "auto": 0.3977,
+        "review": 0.0414,
+        "critical": 0.5609
+      },
+      "automation_rate": 0.3977,
+      "manual_intervention_rate": 0.6023,
+      "missed_attack_rate": 0.0347,
+      "auto_zone_normal_share": 0.952,
+      "review_zone_attack_share": 0.3105,
+      "critical_zone_attack_share": 0.9246,
+      "false_alert_share": 0.1176
+    },
+    {
+      "thresholds": {
+        "low": 0.6,
+        "high": 0.8
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 32740,
+        "review": 6897,
+        "critical": 42695
+      },
+      "zone_share": {
+        "auto": 0.3977,
+        "review": 0.0838,
+        "critical": 0.5186
+      },
+      "automation_rate": 0.3977,
+      "manual_intervention_rate": 0.6023,
+      "missed_attack_rate": 0.0347,
+      "auto_zone_normal_share": 0.952,
+      "review_zone_attack_share": 0.376,
+      "critical_zone_attack_share": 0.9642,
+      "false_alert_share": 0.1176
+    },
+    {
+      "thresholds": {
+        "low": 0.6,
+        "high": 0.9
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 32740,
+        "review": 10864,
+        "critical": 38728
+      },
+      "zone_share": {
+        "auto": 0.3977,
+        "review": 0.132,
+        "critical": 0.4704
+      },
+      "automation_rate": 0.3977,
+      "manual_intervention_rate": 0.6023,
+      "missed_attack_rate": 0.0347,
+      "auto_zone_normal_share": 0.952,
+      "review_zone_attack_share": 0.494,
+      "critical_zone_attack_share": 0.9913,
+      "false_alert_share": 0.1176
+    },
+    {
+      "thresholds": {
+        "low": 0.7,
+        "high": 0.8
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 36151,
+        "review": 3486,
+        "critical": 42695
+      },
+      "zone_share": {
+        "auto": 0.4391,
+        "review": 0.0423,
+        "critical": 0.5186
+      },
+      "automation_rate": 0.4391,
+      "manual_intervention_rate": 0.5609,
+      "missed_attack_rate": 0.0581,
+      "auto_zone_normal_share": 0.9272,
+      "review_zone_attack_share": 0.44,
+      "critical_zone_attack_share": 0.9642,
+      "false_alert_share": 0.0754
+    },
+    {
+      "thresholds": {
+        "low": 0.7,
+        "high": 0.9
+      },
+      "flows": 82332,
+      "zone_counts": {
+        "auto": 36151,
+        "review": 7453,
+        "critical": 38728
+      },
+      "zone_share": {
+        "auto": 0.4391,
+        "review": 0.0905,
+        "critical": 0.4704
+      },
+      "automation_rate": 0.4391,
+      "manual_intervention_rate": 0.5609,
+      "missed_attack_rate": 0.0581,
+      "auto_zone_normal_share": 0.9272,
+      "review_zone_attack_share": 0.578,
+      "critical_zone_attack_share": 0.9913,
+      "false_alert_share": 0.0754
+    }
+  ],
+  "note": "Пороги підібрані за out-of-bag оцінками навчальних даних; тут вони перевіряються на незалежній тестовій вибірці."
+}

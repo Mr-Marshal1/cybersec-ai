@@ -45,3 +45,4 @@ def require_roles(*roles: UserRole):
 
 
 require_admin = require_roles(UserRole.ADMIN)
+require_analyst_or_admin = require_roles(UserRole.ANALYST, UserRole.ADMIN)

@@ -2,13 +2,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, health, users
+from app.api import alerts, auth, health, traffic, users
 from app.config import settings
 from app.errors import register_error_handlers
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.2.0",
+    version="0.3.0",
     description="ІС кібербезпеки з AI: виявлення аномалій у мережевому трафіку та фішингових атак.",
 )
 
@@ -24,3 +24,5 @@ app.add_middleware(
 app.include_router(health.router, prefix=settings.api_prefix)
 app.include_router(auth.router, prefix=settings.api_prefix)
 app.include_router(users.router, prefix=settings.api_prefix)
+app.include_router(traffic.router, prefix=settings.api_prefix)
+app.include_router(alerts.router, prefix=settings.api_prefix)

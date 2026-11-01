@@ -6,7 +6,7 @@
 ## Структура
 
 ```
-backend/    FastAPI, контракт OpenAPI, автентифікація, моделі даних, міграції Alembic, ML-модулі (app/ml)
+backend/    FastAPI, контракт OpenAPI, автентифікація, Decision Engine, моделі даних, міграції Alembic, ML-модулі (app/ml)
 frontend/   React (Vite)
 ml/         навчені моделі (artifacts/, не в Git)
 data/       датасети (не потрапляють у Git), інструкція: data/README.md
@@ -70,6 +70,37 @@ docker compose run --rm backend python -m app.ml.train_traffic
 
 Результат: `docs/ml/metrics_traffic.json` та графіки `docs/ml/traffic_*.png` (комітяться),
 моделі `ml/artifacts/*.joblib` (не комітяться).
+
+## Конвеєр обробки трафіку (Decision Engine)
+
+Після навчання моделі її потрібно зареєструвати (створюється запис у БД і встановлюються рекомендовані пороги):
+
+```powershell
+docker compose run --rm backend python -m app.ml.register_traffic_model
+```
+
+Далі в Swagger UI (увійдіть як admin або analyst):
+
+1. `POST /api/v1/traffic/batches`: завантажте CSV з потоками (формат як у UNSW-NB15). Відповідь `202` з `id` завдання.
+   Необов'язковий заголовок `Idempotency-Key` захищає від дублів при повторному надсиланні.
+2. `GET /api/v1/traffic/batches/{id}`: статус (`queued` → `processing` → `done` або `failed`), кількість сповіщень, `automation_rate`.
+3. `GET /api/v1/alerts`: черга сповіщень (найвища оцінка першою), фільтри `status`, `severity`, `module`.
+
+Маршрутизація за порогами `low` / `high` з таблиці `detection_thresholds`:
+
+| Оцінка моделі | Зона | Що відбувається |
+|---|---|---|
+| < low | AUTO | Потік зберігається в журналі, сповіщення немає |
+| low … high | REVIEW | Сповіщення в черзі аналітика (severity medium або high) |
+| ≥ high | CRITICAL | Критичне сповіщення, `requires_approval`: дію виконує лише людина |
+
+Оцінка роботи Decision Engine на тестовій вибірці (automation rate, manual intervention rate, пропущені атаки):
+
+```powershell
+docker compose run --rm backend python -m app.ml.evaluate_routing
+```
+
+Результат: `docs/ml/routing_traffic.json` і `docs/ml/traffic_routing.png`.
 
 ## Тести backend
 
