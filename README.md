@@ -6,11 +6,11 @@
 ## Структура
 
 ```
-backend/    FastAPI, контракт OpenAPI, автентифікація, моделі даних, міграції Alembic, ML-модулі
+backend/    FastAPI, контракт OpenAPI, автентифікація, моделі даних, міграції Alembic, ML-модулі (app/ml)
 frontend/   React (Vite)
-ml/         експерименти та навчання моделей (далі)
-data/       датасети (не потрапляють у Git)
-docs/       схеми, діаграми, матеріали для пояснювальної записки (ER-діаграма тощо)
+ml/         навчені моделі (artifacts/, не в Git)
+data/       датасети (не потрапляють у Git), інструкція: data/README.md
+docs/       схеми, діаграми, метрики й графіки моделей (docs/ml) для пояснювальної записки
 ```
 
 ## Запуск (Windows 11, PowerShell)
@@ -33,13 +33,8 @@ docker compose up --build
 Схему БД створює Alembic. Моделі описані в `backend/app/models/`, ER-діаграма — у `docs/er-diagram.png`.
 
 ```powershell
-# створити міграцію за змінами в моделях (після змін у backend/app/models)
 docker compose run --rm backend alembic revision --autogenerate -m "опис змін"
-
-# застосувати всі міграції до БД
 docker compose run --rm backend alembic upgrade head
-
-# переглянути таблиці
 docker compose exec db psql -U cyber -d cybersec -c "\dt"
 ```
 
@@ -51,16 +46,30 @@ docker compose exec db psql -U cyber -d cybersec -c "\dt"
 docker compose run --rm backend python -m app.seed
 ```
 
-Створюється адміністратор і початкові пороги Decision Engine (повторний запуск нічого не дублює).
-
-Вхід: у Swagger UI (http://localhost:8000/docs) натисніть **Authorize** і введіть email та пароль.
-Публічної реєстрації немає: нових користувачів створює адміністратор через `POST /api/v1/users`.
+Вхід: у Swagger UI натисніть **Authorize** і введіть email та пароль. Публічної реєстрації немає:
+нових користувачів створює адміністратор через `POST /api/v1/users`.
 
 | Роль | Можливості |
 |---|---|
 | admin | Усе, включно з керуванням користувачами |
 | analyst | Робота зі сповіщеннями (з наступних кроків) |
 | user | Подання URL і листів на перевірку (з наступних кроків) |
+
+## AI-модуль виявлення аномалій у трафіку
+
+Порівнюються три моделі: baseline (порогове правило), Isolation Forest (без учителя) і Random Forest
+(з учителем). Датасет: UNSW-NB15, інструкція з завантаження — `data/README.md`.
+
+```powershell
+# швидка перевірка на малій вибірці (1–2 хвилини)
+docker compose run --rm backend python -m app.ml.train_traffic --sample 20000 --trees 50
+
+# повне навчання
+docker compose run --rm backend python -m app.ml.train_traffic
+```
+
+Результат: `docs/ml/metrics_traffic.json` та графіки `docs/ml/traffic_*.png` (комітяться),
+моделі `ml/artifacts/*.joblib` (не комітяться).
 
 ## Тести backend
 

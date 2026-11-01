@@ -14,6 +14,7 @@ dist/
 # Дані та моделі (великі файли не комітимо)
 data/*
 !data/.gitkeep
+!data/README.md
 ml/artifacts/
 
 # Редактори / ОС

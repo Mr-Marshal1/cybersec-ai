@@ -1,0 +1,272 @@
+{
+  "created_at": "2026-11-01T14:00:22+00:00",
+  "dataset": {
+    "train": {
+      "rows": 175341,
+      "normal": 56000,
+      "attacks": 119341
+    },
+    "test": {
+      "rows": 82332,
+      "normal": 37000,
+      "attacks": 45332
+    },
+    "features": [
+      "dur",
+      "proto",
+      "service",
+      "state",
+      "spkts",
+      "dpkts",
+      "sbytes",
+      "dbytes",
+      "rate",
+      "sttl",
+      "dttl",
+      "sload",
+      "dload",
+      "sloss",
+      "dloss",
+      "sinpkt",
+      "dinpkt",
+      "sjit",
+      "djit",
+      "swin",
+      "stcpb",
+      "dtcpb",
+      "dwin",
+      "tcprtt",
+      "synack",
+      "ackdat",
+      "smean",
+      "dmean",
+      "trans_depth",
+      "response_body_len",
+      "ct_srv_src",
+      "ct_state_ttl",
+      "ct_dst_ltm",
+      "ct_src_dport_ltm",
+      "ct_dst_sport_ltm",
+      "ct_dst_src_ltm",
+      "is_ftp_login",
+      "ct_ftp_cmd",
+      "ct_flw_http_mthd",
+      "ct_src_ltm",
+      "ct_srv_dst",
+      "is_sm_ips_ports"
+    ],
+    "sampled": false
+  },
+  "models": {
+    "random_forest": "Random Forest (з учителем)",
+    "isolation_forest": "Isolation Forest (без учителя)",
+    "baseline_rule": "Baseline (порогове правило)"
+  },
+  "baseline_rule": "атака, якщо sttl > 61",
+  "results": {
+    "random_forest": {
+      "threshold": 0.5,
+      "precision": 0.8432371036441079,
+      "recall": 0.9826171357981117,
+      "f1": 0.9076072007090681,
+      "fpr": 0.2238108108108108,
+      "accuracy": 0.889848418597872,
+      "roc_auc": 0.984544075421932,
+      "average_precision": 0.9881679925443853,
+      "confusion_matrix": {
+        "tn": 28719,
+        "fp": 8281,
+        "fn": 788,
+        "tp": 44544
+      }
+    },
+    "isolation_forest": {
+      "threshold": 0.95,
+      "precision": 0.85491270112975,
+      "recall": 0.2754345716050472,
+      "f1": 0.41663746934280993,
+      "fpr": 0.05727027027027027,
+      "accuracy": 0.575317009182335,
+      "roc_auc": 0.7991684201959836,
+      "average_precision": 0.812714615620425,
+      "confusion_matrix": {
+        "tn": 34881,
+        "fp": 2119,
+        "fn": 32846,
+        "tp": 12486
+      }
+    },
+    "baseline_rule": {
+      "threshold": 0.5,
+      "precision": 0.7024313798507347,
+      "recall": 0.9986543721874173,
+      "f1": 0.8247510953625855,
+      "fpr": 0.5183243243243243,
+      "accuracy": 0.7663241509983967,
+      "roc_auc": 0.7401650239315465,
+      "average_precision": 0.7022270713362598,
+      "confusion_matrix": {
+        "tn": 17822,
+        "fp": 19178,
+        "fn": 61,
+        "tp": 45271
+      }
+    }
+  },
+  "recommended_thresholds": {
+    "low": 0.193,
+    "high": 0.386,
+    "source": "random_forest_oob",
+    "min_precision": 0.95,
+    "min_recall": 0.95
+  },
+  "feature_importance": [
+    {
+      "feature": "ct_state_ttl",
+      "importance": 0.13991815592221107
+    },
+    {
+      "feature": "sttl",
+      "importance": 0.13377644198788544
+    },
+    {
+      "feature": "sload",
+      "importance": 0.07090735191509295
+    },
+    {
+      "feature": "dload",
+      "importance": 0.048075875553258776
+    },
+    {
+      "feature": "dttl",
+      "importance": 0.04402873053083322
+    },
+    {
+      "feature": "sbytes",
+      "importance": 0.041018505572523824
+    },
+    {
+      "feature": "rate",
+      "importance": 0.03876096311283908
+    },
+    {
+      "feature": "smean",
+      "importance": 0.03605050948101074
+    },
+    {
+      "feature": "dmean",
+      "importance": 0.035803498590855076
+    },
+    {
+      "feature": "ct_srv_dst",
+      "importance": 0.030098530529809448
+    },
+    {
+      "feature": "ct_dst_src_ltm",
+      "importance": 0.029165061960713442
+    },
+    {
+      "feature": "dbytes",
+      "importance": 0.026511416093688598
+    },
+    {
+      "feature": "sinpkt",
+      "importance": 0.02458405484159539
+    },
+    {
+      "feature": "state",
+      "importance": 0.024478315797250332
+    },
+    {
+      "feature": "dinpkt",
+      "importance": 0.024376169906745244
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "seed": 42,
+    "trees": 150
+  },
+  "training_seconds": 16.2,
+  "recall_by_attack_category": {
+    "random_forest": {
+      "Analysis": {
+        "n": 677,
+        "recall": 0.9926144756277696
+      },
+      "Backdoor": {
+        "n": 583,
+        "recall": 1.0
+      },
+      "DoS": {
+        "n": 4089,
+        "recall": 0.9992663242846662
+      },
+      "Exploits": {
+        "n": 11132,
+        "recall": 0.9948796263025512
+      },
+      "Fuzzers": {
+        "n": 6062,
+        "recall": 0.8823820521280106
+      },
+      "Generic": {
+        "n": 18871,
+        "recall": 0.9998940172751841
+      },
+      "Reconnaissance": {
+        "n": 3496,
+        "recall": 0.9988558352402745
+      },
+      "Shellcode": {
+        "n": 378,
+        "recall": 0.9894179894179894
+      },
+      "Worms": {
+        "n": 44,
+        "recall": 1.0
+      }
+    },
+    "isolation_forest": {
+      "Analysis": {
+        "n": 677,
+        "recall": 0.0827178729689808
+      },
+      "Backdoor": {
+        "n": 583,
+        "recall": 0.09433962264150944
+      },
+      "DoS": {
+        "n": 4089,
+        "recall": 0.06725360723893373
+      },
+      "Exploits": {
+        "n": 11132,
+        "recall": 0.07276320517427237
+      },
+      "Fuzzers": {
+        "n": 6062,
+        "recall": 0.09914219729462223
+      },
+      "Generic": {
+        "n": 18871,
+        "recall": 0.5647289491812835
+      },
+      "Reconnaissance": {
+        "n": 3496,
+        "recall": 0.007151029748283753
+      },
+      "Shellcode": {
+        "n": 378,
+        "recall": 0.0
+      },
+      "Worms": {
+        "n": 44,
+        "recall": 0.1590909090909091
+      }
+    }
+  }
+}

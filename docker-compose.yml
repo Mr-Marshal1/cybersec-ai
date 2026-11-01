@@ -24,6 +24,9 @@ services:
       - "8000:8000"
     volumes:
       - ./backend:/app
+      - ./data:/data   # датасети (не потрапляють у Git)
+      - ./ml:/ml       # навчені моделі: /ml/artifacts (не потрапляють у Git)
+      - ./docs:/docs   # звіти про якість моделей: /docs/ml (метрики та графіки для ПЗ)
     depends_on:
       db:
         condition: service_healthy

@@ -8,5 +8,10 @@ email-validator
 python-multipart
 PyJWT
 argon2-cffi
+numpy
+pandas
+scikit-learn
+joblib
+matplotlib
 pytest
 httpx2
