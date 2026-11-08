@@ -10,7 +10,7 @@ backend/    FastAPI, контракт OpenAPI, автентифікація, Dec
 frontend/   React (Vite)
 ml/         навчені моделі (artifacts/, не в Git)
 data/       датасети (не потрапляють у Git), інструкція: data/README.md
-docs/       схеми, діаграми, метрики й графіки моделей (docs/ml) для пояснювальної записки
+docs/       схеми, діаграми (ER, стани сповіщення), метрики й графіки моделей (docs/ml) для пояснювальної записки
 ```
 
 ## Запуск (Windows 11, PowerShell)
@@ -51,8 +51,8 @@ docker compose run --rm backend python -m app.seed
 
 | Роль | Можливості |
 |---|---|
-| admin | Усе, включно з керуванням користувачами |
-| analyst | Робота зі сповіщеннями (з наступних кроків) |
+| admin | Усе, включно з керуванням користувачами та журналом аудиту |
+| analyst | Завантаження трафіку, сповіщення, рішення щодо них, метрики |
 | user | Подання URL і листів на перевірку (з наступних кроків) |
 
 ## AI-модуль виявлення аномалій у трафіку
@@ -101,6 +101,24 @@ docker compose run --rm backend python -m app.ml.evaluate_routing
 ```
 
 Результат: `docs/ml/routing_traffic.json` і `docs/ml/traffic_routing.png`.
+
+## Рішення аналітика, метрики та журнал аудиту
+
+Стани сповіщення описує скінченний автомат (`docs/alert-state-machine.png`, код: `backend/app/services/workflow.py`).
+У БД сповіщення створюється одразу в стані `needs_review`; етапи `new → scored → auto_logged` для потоків із низькою
+оцінкою відповідають кроку конвеєра (потік зберігається без сповіщення).
+
+У Swagger UI (увійдіть як admin або analyst):
+
+1. `POST /api/v1/alerts/{id}/decision`: `{"decision": "confirmed" | "false_positive", "comment": "..."}`.
+   Можливе лише зі стану `needs_review` і лише один раз (повторне рішення: `409`).
+   Для критичних сповіщень (`requires_approval`) коментар обов'язковий (`422`): AI рекомендує, дозвіл дає людина.
+2. `POST /api/v1/alerts/{id}/resolve`: закриття після реагування (`confirmed` або `false_positive` → `resolved`).
+3. `GET /api/v1/metrics/summary`: automation rate, manual intervention rate, **override rate** (частка відхилених
+   аналітиком сповіщень серед усіх рішень, окремо за рівнями severity), середній час до рішення.
+4. `GET /api/v1/audit-log` (лише admin): хто, що і коли зробив; фільтри `action`, `entity_type`, `entity_id`, `actor_id`.
+
+Помилки всіх захищених ендпоінтів мають єдиний формат `{code, message, details}`, він описаний у Swagger.
 
 ## Тести backend
 

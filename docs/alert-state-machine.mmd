@@ -1,0 +1,12 @@
+stateDiagram-v2
+    direction LR
+    [*] --> new : потік отримано
+    new --> scored : оцінка моделі
+    scored --> auto_logged : оцінка < low, автоматично
+    scored --> needs_review : оцінка >= low, черга аналітика
+    needs_review --> confirmed : аналітик підтверджує
+    needs_review --> false_positive : аналітик відхиляє (override)
+    confirmed --> resolved : реагування завершено
+    false_positive --> resolved : закриття
+    auto_logged --> [*]
+    resolved --> [*]

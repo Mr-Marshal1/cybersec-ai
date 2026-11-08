@@ -1,4 +1,4 @@
-"""Перегляд сповіщень (лише читання; рішення аналітика додається на наступному кроці)."""
+"""Сповіщення: черга, деталі, рішення аналітика (Human-in-the-loop) і закриття."""
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -6,9 +6,37 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.deps import require_analyst_or_admin
 from app.models import Alert, TrafficFlow, User
-from app.schemas.alerts import AlertDetail, AlertOut, AlertPage
+from app.schemas.alerts import AlertDetail, AlertOut, AlertPage, DecisionIn, ResolveIn
+from app.schemas.errors import error_response
+from app.services import review
+from app.services.workflow import InvalidTransition
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
+
+NOT_FOUND = {404: error_response("not_found", "Сповіщення не знайдено", "Сповіщення не знайдено")}
+CONFLICT = {
+    409: error_response(
+        "conflict",
+        "Сповіщення не очікує рішення (поточний стан: confirmed)",
+        "Сповіщення в стані, з якого такий перехід неможливий",
+    )
+}
+
+
+def _get_or_404(db: Session, alert_id: int) -> Alert:
+    alert = db.get(Alert, alert_id)
+    if alert is None:
+        raise HTTPException(status_code=404, detail="Сповіщення не знайдено")
+    return alert
+
+
+def _detail(db: Session, alert: Alert) -> AlertDetail:
+    detail = AlertDetail.model_validate(alert)
+    flow = db.get(TrafficFlow, alert.source_flow_id) if alert.source_flow_id else None
+    if flow is not None:
+        detail.features = flow.features
+        detail.src_ip, detail.dst_ip, detail.protocol = flow.src_ip, flow.dst_ip, flow.protocol
+    return detail
 
 
 @router.get("", response_model=AlertPage)
@@ -37,14 +65,45 @@ def list_alerts(
     return AlertPage(total=total, items=[AlertOut.model_validate(alert) for alert in alerts])
 
 
-@router.get("/{alert_id}", response_model=AlertDetail)
+@router.get("/{alert_id}", response_model=AlertDetail, responses=NOT_FOUND)
 def get_alert(alert_id: int, db: Session = Depends(get_db), user: User = Depends(require_analyst_or_admin)) -> AlertDetail:
-    alert = db.get(Alert, alert_id)
-    if alert is None:
-        raise HTTPException(status_code=404, detail="Сповіщення не знайдено")
-    detail = AlertDetail.model_validate(alert)
-    flow = db.get(TrafficFlow, alert.source_flow_id) if alert.source_flow_id else None
-    if flow is not None:
-        detail.features = flow.features
-        detail.src_ip, detail.dst_ip, detail.protocol = flow.src_ip, flow.dst_ip, flow.protocol
-    return detail
+    return _detail(db, _get_or_404(db, alert_id))
+
+
+@router.post("/{alert_id}/decision", response_model=AlertDetail, responses={**NOT_FOUND, **CONFLICT})
+def decide_alert(
+    alert_id: int,
+    payload: DecisionIn,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_analyst_or_admin),
+) -> AlertDetail:
+    """Рішення аналітика: `confirmed` (атаку підтверджено) або `false_positive` (хибне спрацювання).
+
+    Сповіщення має бути в стані `needs_review`; рішення ухвалюється один раз.
+    Для критичних сповіщень (`requires_approval`) коментар обов'язковий: AI лише рекомендує дію,
+    а дозвіл на неї дає людина. Рішення записується в журнал аудиту.
+    """
+    alert = _get_or_404(db, alert_id)
+    try:
+        review.decide_alert(db, alert, user, payload.decision, payload.comment)
+    except review.CommentRequired as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except InvalidTransition as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    return _detail(db, alert)
+
+
+@router.post("/{alert_id}/resolve", response_model=AlertDetail, responses={**NOT_FOUND, **CONFLICT})
+def resolve_alert(
+    alert_id: int,
+    payload: ResolveIn | None = None,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_analyst_or_admin),
+) -> AlertDetail:
+    """Закриття сповіщення після реагування: `confirmed` або `false_positive` → `resolved`."""
+    alert = _get_or_404(db, alert_id)
+    try:
+        review.resolve_alert(db, alert, user, payload.comment if payload else None)
+    except InvalidTransition as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    return _detail(db, alert)
