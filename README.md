@@ -71,6 +71,35 @@ docker compose run --rm backend python -m app.ml.train_traffic
 Результат: `docs/ml/metrics_traffic.json` та графіки `docs/ml/traffic_*.png` (комітяться),
 моделі `ml/artifacts/*.joblib` (не комітяться).
 
+## AI-модуль виявлення фішингових URL
+
+Оцінка ґрунтується лише на рядку URL (40 лексичних ознак; сторінку за посиланням не завантажуємо). Порівнюються
+три моделі: baseline (порогове правило), логістична регресія та Random Forest. Датасет: PhiUSIIL (UCI, CC BY 4.0),
+інструкція з завантаження: `data/README.md`.
+
+```powershell
+# швидка перевірка на малій вибірці
+docker compose run --rm backend python -m app.ml.train_phishing --sample 20000 --trees 50
+
+# повне навчання
+docker compose run --rm backend python -m app.ml.train_phishing
+
+# перевірити довільні посилання навченою моделлю
+docker compose run --rm backend python -m app.ml.check_url "https://www.wikipedia.org" "http://paypal.com@secure-check.example.top/login"
+```
+
+Дані розділяються двома способами: «випадково» та «домени не перетинаються» (жоден домен не потрапляє
+і в навчання, і в тест). Основними вважаються результати другого способу, бо він чесніше показує якість на нових сайтах.
+Протокол `https`, початкове `www.` і кінцеві `/` модель навмисно не бачить (див. `normalize_url` у `backend/app/ml/phishing.py`).
+
+**Зміщення датасету.** У PhiUSIIL легітимні URL майже завжди «голі» (лише домен, без шляху), а фішингові часто мають шлях.
+Тому ознаки шляху дають моделі шорткат «є шлях = фішинг». Щоб оцінити його вплив, навчаються дві версії Random Forest
+(усі ознаки та лише ознаки хоста), а якість додатково вимірюється на URL без шляху, де є обидва класи.
+Яку модель зберегти для сервісу, задає параметр `--served-model full|host`.
+
+Результат: `docs/ml/metrics_phishing.json` та графіки `docs/ml/phishing_*.png` (комітяться),
+модель `ml/artifacts/phishing_random_forest.joblib` (не комітиться).
+
 ## Конвеєр обробки трафіку (Decision Engine)
 
 Після навчання моделі її потрібно зареєструвати (створюється запис у БД і встановлюються рекомендовані пороги):

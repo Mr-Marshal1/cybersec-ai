@@ -1,0 +1,502 @@
+{
+  "created_at": "2026-11-08T23:20:10+00:00",
+  "dataset": {
+    "source": "PhiUSIIL Phishing URL Dataset (Prasad & Chandra, 2024), CC BY 4.0",
+    "file": "PhiUSIIL_Phishing_URL_Dataset.csv",
+    "cleaning": {
+      "rows_raw": 235795,
+      "conflicting_removed": 0,
+      "duplicates_removed": 425,
+      "rows": 235370,
+      "phishing": 100520,
+      "legitimate": 134850
+    },
+    "used": {
+      "rows": 235370,
+      "legitimate": 134850,
+      "phishing": 100520,
+      "domains": 157351
+    },
+    "path_presence": {
+      "legitimate": 0.0,
+      "phishing": 0.28361520095503384
+    },
+    "host_features": [
+      "host_length",
+      "host_dot_count",
+      "host_hyphen_count",
+      "host_digit_count",
+      "host_digit_ratio",
+      "label_count",
+      "subdomain_count",
+      "longest_label_length",
+      "tld_length",
+      "tld_common",
+      "host_is_ip",
+      "has_userinfo",
+      "has_port",
+      "has_punycode",
+      "is_shortener",
+      "host_entropy"
+    ],
+    "sampled": false,
+    "features_version": "url-lexical-v1",
+    "features": [
+      "url_length",
+      "host_length",
+      "path_length",
+      "query_length",
+      "dot_count",
+      "hyphen_count",
+      "underscore_count",
+      "slash_count",
+      "at_count",
+      "question_count",
+      "equals_count",
+      "ampersand_count",
+      "tilde_count",
+      "percent_encoded_count",
+      "digit_ratio",
+      "letter_ratio",
+      "special_char_ratio",
+      "host_dot_count",
+      "host_hyphen_count",
+      "host_digit_count",
+      "host_digit_ratio",
+      "label_count",
+      "subdomain_count",
+      "longest_label_length",
+      "tld_length",
+      "tld_common",
+      "host_is_ip",
+      "has_userinfo",
+      "has_port",
+      "has_punycode",
+      "is_shortener",
+      "path_depth",
+      "has_double_slash_in_path",
+      "param_count",
+      "url_entropy",
+      "host_entropy",
+      "max_digit_run",
+      "longest_token_length",
+      "keyword_count",
+      "brand_mismatch"
+    ]
+  },
+  "models": {
+    "forest": "Random Forest (усі ознаки)",
+    "forest_host": "Random Forest (лише хост)",
+    "logreg": "Логістична регресія",
+    "baseline": "Baseline (порогове правило)"
+  },
+  "primary_protocol": "domain",
+  "protocols": {
+    "domain": {
+      "title": "Домени не перетинаються",
+      "train": {
+        "rows": 196044,
+        "legitimate": 108468,
+        "phishing": 87576,
+        "domains": 125880
+      },
+      "test": {
+        "rows": 39326,
+        "legitimate": 26382,
+        "phishing": 12944,
+        "domains": 31471
+      },
+      "baseline_rule": "фішинг, якщо url_length > 24.5",
+      "results": {
+        "forest": {
+          "threshold": 0.5,
+          "precision": 0.8765737410071942,
+          "recall": 0.6024412855377008,
+          "f1": 0.7141025641025641,
+          "fpr": 0.041619285876734136,
+          "accuracy": 0.8412246351014596,
+          "roc_auc": 0.838287836822949,
+          "average_precision": 0.8164553717477064,
+          "confusion_matrix": {
+            "tn": 25284,
+            "fp": 1098,
+            "fn": 5146,
+            "tp": 7798
+          }
+        },
+        "forest_host": {
+          "threshold": 0.5,
+          "precision": 0.8047940670109919,
+          "recall": 0.4694839307787392,
+          "f1": 0.5930226884606001,
+          "fpr": 0.05587142748843909,
+          "accuracy": 0.7879011341097493,
+          "roc_auc": 0.7711133748859933,
+          "average_precision": 0.7174478863829671,
+          "confusion_matrix": {
+            "tn": 24908,
+            "fp": 1474,
+            "fn": 6867,
+            "tp": 6077
+          }
+        },
+        "logreg": {
+          "threshold": 0.5,
+          "precision": 0.8348871167022353,
+          "recall": 0.574242892459827,
+          "f1": 0.6804595596649425,
+          "fpr": 0.05571980896065499,
+          "accuracy": 0.8224838529217312,
+          "roc_auc": 0.7823655804061258,
+          "average_precision": 0.7715827496238112,
+          "confusion_matrix": {
+            "tn": 24912,
+            "fp": 1470,
+            "fn": 5511,
+            "tp": 7433
+          }
+        },
+        "baseline": {
+          "threshold": 0.5,
+          "precision": 0.8233548612323267,
+          "recall": 0.3644159456118665,
+          "f1": 0.5052214427247897,
+          "fpr": 0.03835948752937609,
+          "accuracy": 0.7650663683059553,
+          "roc_auc": 0.6630282290412453,
+          "average_precision": 0.5092436606728813,
+          "confusion_matrix": {
+            "tn": 25370,
+            "fp": 1012,
+            "fn": 8227,
+            "tp": 4717
+          }
+        }
+      }
+    },
+    "random": {
+      "title": "Випадкове розділення",
+      "train": {
+        "rows": 188296,
+        "legitimate": 107880,
+        "phishing": 80416,
+        "domains": 126934
+      },
+      "test": {
+        "rows": 47074,
+        "legitimate": 26970,
+        "phishing": 20104,
+        "domains": 33399
+      },
+      "baseline_rule": "фішинг, якщо url_length > 24.5",
+      "results": {
+        "forest": {
+          "threshold": 0.5,
+          "precision": 0.921304347826087,
+          "recall": 0.7378133704735376,
+          "f1": 0.8194122196442382,
+          "fpr": 0.046978123841305154,
+          "accuracy": 0.8611122912860603,
+          "roc_auc": 0.8945657184051902,
+          "average_precision": 0.9093838641954952,
+          "confusion_matrix": {
+            "tn": 25703,
+            "fp": 1267,
+            "fn": 5271,
+            "tp": 14833
+          }
+        },
+        "forest_host": {
+          "threshold": 0.5,
+          "precision": 0.8884409490450069,
+          "recall": 0.6686729009152408,
+          "f1": 0.7630481055768412,
+          "fpr": 0.06258806080830552,
+          "accuracy": 0.8226409482941751,
+          "roc_auc": 0.8575488116226472,
+          "average_precision": 0.8732228576172989,
+          "confusion_matrix": {
+            "tn": 25282,
+            "fp": 1688,
+            "fn": 6661,
+            "tp": 13443
+          }
+        },
+        "logreg": {
+          "threshold": 0.5,
+          "precision": 0.900187852222918,
+          "recall": 0.7150815758058098,
+          "f1": 0.7970283306536564,
+          "fpr": 0.05910270671116055,
+          "accuracy": 0.8444576624038748,
+          "roc_auc": 0.8572354955565873,
+          "average_precision": 0.8829454165335641,
+          "confusion_matrix": {
+            "tn": 25376,
+            "fp": 1594,
+            "fn": 5728,
+            "tp": 14376
+          }
+        },
+        "baseline": {
+          "threshold": 0.5,
+          "precision": 0.9095074455899198,
+          "recall": 0.5134301631516116,
+          "f1": 0.6563443868629384,
+          "fpr": 0.03807934742306266,
+          "accuracy": 0.7703828015465013,
+          "roc_auc": 0.7376754078642745,
+          "average_precision": 0.6747690405206371,
+          "confusion_matrix": {
+            "tn": 25943,
+            "fp": 1027,
+            "fn": 9782,
+            "tp": 10322
+          }
+        }
+      }
+    }
+  },
+  "results": {
+    "forest": {
+      "threshold": 0.5,
+      "precision": 0.8765737410071942,
+      "recall": 0.6024412855377008,
+      "f1": 0.7141025641025641,
+      "fpr": 0.041619285876734136,
+      "accuracy": 0.8412246351014596,
+      "roc_auc": 0.838287836822949,
+      "average_precision": 0.8164553717477064,
+      "confusion_matrix": {
+        "tn": 25284,
+        "fp": 1098,
+        "fn": 5146,
+        "tp": 7798
+      }
+    },
+    "forest_host": {
+      "threshold": 0.5,
+      "precision": 0.8047940670109919,
+      "recall": 0.4694839307787392,
+      "f1": 0.5930226884606001,
+      "fpr": 0.05587142748843909,
+      "accuracy": 0.7879011341097493,
+      "roc_auc": 0.7711133748859933,
+      "average_precision": 0.7174478863829671,
+      "confusion_matrix": {
+        "tn": 24908,
+        "fp": 1474,
+        "fn": 6867,
+        "tp": 6077
+      }
+    },
+    "logreg": {
+      "threshold": 0.5,
+      "precision": 0.8348871167022353,
+      "recall": 0.574242892459827,
+      "f1": 0.6804595596649425,
+      "fpr": 0.05571980896065499,
+      "accuracy": 0.8224838529217312,
+      "roc_auc": 0.7823655804061258,
+      "average_precision": 0.7715827496238112,
+      "confusion_matrix": {
+        "tn": 24912,
+        "fp": 1470,
+        "fn": 5511,
+        "tp": 7433
+      }
+    },
+    "baseline": {
+      "threshold": 0.5,
+      "precision": 0.8233548612323267,
+      "recall": 0.3644159456118665,
+      "f1": 0.5052214427247897,
+      "fpr": 0.03835948752937609,
+      "accuracy": 0.7650663683059553,
+      "roc_auc": 0.6630282290412453,
+      "average_precision": 0.5092436606728813,
+      "confusion_matrix": {
+        "tn": 25370,
+        "fp": 1012,
+        "fn": 8227,
+        "tp": 4717
+      }
+    }
+  },
+  "results_without_path": {
+    "rows": 35091,
+    "legitimate": 26382,
+    "phishing": 8709,
+    "results": {
+      "forest": {
+        "threshold": 0.5,
+        "precision": 0.7644282342844884,
+        "recall": 0.409117005396716,
+        "f1": 0.5329842931937173,
+        "fpr": 0.041619285876734136,
+        "accuracy": 0.8220626371434271,
+        "roc_auc": 0.7597230146766788,
+        "average_precision": 0.6372673296263095,
+        "confusion_matrix": {
+          "tn": 25284,
+          "fp": 1098,
+          "fn": 5146,
+          "tp": 3563
+        }
+      },
+      "forest_host": {
+        "threshold": 0.5,
+        "precision": 0.7141194724592708,
+        "recall": 0.42278103111723503,
+        "f1": 0.5311215290299315,
+        "fpr": 0.05587142748843909,
+        "accuracy": 0.8147388219201505,
+        "roc_auc": 0.7473568385052636,
+        "average_precision": 0.625332767572542,
+        "confusion_matrix": {
+          "tn": 24908,
+          "fp": 1474,
+          "fn": 5027,
+          "tp": 3682
+        }
+      },
+      "logreg": {
+        "threshold": 0.5,
+        "precision": 0.6850899742930592,
+        "recall": 0.3672063382707544,
+        "f1": 0.478134110787172,
+        "fpr": 0.05571980896065499,
+        "accuracy": 0.8010601008805677,
+        "roc_auc": 0.6765347147628352,
+        "average_precision": 0.5555405392312927,
+        "confusion_matrix": {
+          "tn": 24912,
+          "fp": 1470,
+          "fn": 5511,
+          "tp": 3198
+        }
+      },
+      "baseline": {
+        "threshold": 0.5,
+        "precision": 0.5259953161592505,
+        "recall": 0.12894706625330118,
+        "f1": 0.20711914422722244,
+        "fpr": 0.03835948752937609,
+        "accuracy": 0.7549799093784731,
+        "roc_auc": 0.5452937893619625,
+        "average_precision": 0.28400633997811947,
+        "confusion_matrix": {
+          "tn": 25370,
+          "fp": 1012,
+          "fn": 7586,
+          "tp": 1123
+        }
+      }
+    }
+  },
+  "served_model": "host",
+  "baseline_rule": "фішинг, якщо url_length > 24.5",
+  "recommended_thresholds": {
+    "low": 0.215,
+    "high": 0.64,
+    "source": "random_forest_oob",
+    "min_precision": 0.95,
+    "min_recall": 0.95
+  },
+  "routing_on_test": {
+    "thresholds": {
+      "low": 0.215,
+      "high": 0.64
+    },
+    "flows": 39326,
+    "zone_counts": {
+      "auto": 7374,
+      "review": 26383,
+      "critical": 5569
+    },
+    "zone_share": {
+      "auto": 0.1875,
+      "review": 0.6709,
+      "critical": 0.1416
+    },
+    "automation_rate": 0.1875,
+    "manual_intervention_rate": 0.8125,
+    "missed_attack_rate": 0.0856,
+    "auto_zone_normal_share": 0.8497,
+    "review_zone_attack_share": 0.2684,
+    "critical_zone_attack_share": 0.8537,
+    "false_alert_share": 0.6296
+  },
+  "feature_importance": [
+    {
+      "feature": "label_count",
+      "importance": 0.1356301853935953
+    },
+    {
+      "feature": "host_dot_count",
+      "importance": 0.12780553248593512
+    },
+    {
+      "feature": "host_digit_count",
+      "importance": 0.11281790137294101
+    },
+    {
+      "feature": "tld_length",
+      "importance": 0.10800065402030476
+    },
+    {
+      "feature": "host_length",
+      "importance": 0.10648037143161858
+    },
+    {
+      "feature": "host_entropy",
+      "importance": 0.10194036462262707
+    },
+    {
+      "feature": "subdomain_count",
+      "importance": 0.08872883009343921
+    },
+    {
+      "feature": "host_digit_ratio",
+      "importance": 0.07717110061155043
+    },
+    {
+      "feature": "longest_label_length",
+      "importance": 0.057496789989760655
+    },
+    {
+      "feature": "tld_common",
+      "importance": 0.04772120062910461
+    },
+    {
+      "feature": "host_hyphen_count",
+      "importance": 0.03460097245391621
+    },
+    {
+      "feature": "is_shortener",
+      "importance": 0.0013899168064447482
+    },
+    {
+      "feature": "host_is_ip",
+      "importance": 0.00012622990090255847
+    },
+    {
+      "feature": "has_punycode",
+      "importance": 8.995018785978939e-05
+    },
+    {
+      "feature": "has_userinfo",
+      "importance": 0.0
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "seed": 42,
+    "trees": 100,
+    "test_size": 0.2
+  },
+  "training_seconds": 34.2
+}

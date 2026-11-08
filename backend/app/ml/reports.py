@@ -26,7 +26,7 @@ def plot_roc(y_true, scores_by_model: dict, titles: dict, path) -> None:
     _save(fig, path)
 
 
-def plot_confusion(results: dict, titles: dict, path) -> None:
+def plot_confusion(results: dict, titles: dict, path, class_names: tuple[str, str] = ("Норма", "Атака")) -> None:
     fig, axes = plt.subplots(1, len(results), figsize=(4.2 * len(results), 4))
     axes = np.atleast_1d(axes)
     for ax, (key, result) in zip(axes, results.items()):
@@ -37,8 +37,8 @@ def plot_confusion(results: dict, titles: dict, path) -> None:
             for j in range(2):
                 color = "white" if matrix[i, j] > matrix.max() / 2 else "black"
                 ax.text(j, i, f"{matrix[i, j]:,}".replace(",", " "), ha="center", va="center", color=color)
-        ax.set_xticks([0, 1], ["Норма", "Атака"])
-        ax.set_yticks([0, 1], ["Норма", "Атака"])
+        ax.set_xticks([0, 1], list(class_names))
+        ax.set_yticks([0, 1], list(class_names))
         ax.set(xlabel="Прогноз моделі", ylabel="Фактично", title=titles[key])
     _save(fig, path)
 
@@ -82,11 +82,27 @@ def plot_tradeoff(grid: list[dict], chosen: dict, path) -> None:
     _save(fig, path)
 
 
-def plot_importance(items: list[dict], path) -> None:
+def plot_protocols(results_by_protocol: dict, path) -> None:
+    """Одна модель за двох способів розділення даних: різниця показує, наскільки «випадкове» розділення завищує оцінку."""
+    metrics = [("precision", "Precision"), ("recall", "Recall"), ("f1", "F1")]
+    fig, ax = plt.subplots(figsize=(7.5, 4.8))
+    width = 0.8 / len(results_by_protocol)
+    x = np.arange(len(metrics))
+    for index, (title, result) in enumerate(results_by_protocol.items()):
+        bars = ax.bar(x + index * width, [result[m] for m, _ in metrics], width, label=title)
+        ax.bar_label(bars, fmt="%.3f", fontsize=8)
+    ax.set_xticks(x + width * (len(results_by_protocol) - 1) / 2, [label for _, label in metrics])
+    ax.set(ylim=(0, 1.2), ylabel="Значення", title="Вплив способу розділення даних на оцінку якості")
+    ax.legend(fontsize=8, loc="upper center", ncol=len(results_by_protocol))
+    ax.grid(axis="y", alpha=0.3)
+    _save(fig, path)
+
+
+def plot_importance(items: list[dict], path, title: str = "Найважливіші ознаки Random Forest") -> None:
     fig, ax = plt.subplots(figsize=(7, 5))
     names = [item["feature"] for item in items][::-1]
     values = [item["importance"] for item in items][::-1]
     ax.barh(names, values, color="tab:blue")
-    ax.set(xlabel="Важливість ознаки", title="Найважливіші ознаки Random Forest")
+    ax.set(xlabel="Важливість ознаки", title=title)
     ax.grid(axis="x", alpha=0.3)
     _save(fig, path)
