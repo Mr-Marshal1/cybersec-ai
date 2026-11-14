@@ -32,12 +32,16 @@ class DecisionOut(BaseModel):
 
 
 class AlertDetail(AlertOut):
-    """Сповіщення з ознаками потоку (для пояснення рішення аналітику) і рішенням, якщо воно вже є."""
+    """Сповіщення з даними джерела (для пояснення рішення аналітику) і рішенням, якщо воно вже є.
+    Для трафіку: адреси, протокол, ознаки потоку. Для фішингу: URL або початок листа та пояснення оцінки."""
 
     src_ip: str | None = None
     dst_ip: str | None = None
     protocol: str | None = None
     features: dict | None = None
+    url: str | None = None
+    email_excerpt: str | None = None
+    check_details: dict | None = None  # оцінки моделі, правил і тексту, пороги, спрацьовані правила
     decision: DecisionOut | None = None
 
 

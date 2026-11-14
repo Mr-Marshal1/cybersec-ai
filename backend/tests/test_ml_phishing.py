@@ -376,6 +376,30 @@ def test_training_summary_contents(trained_cli):
     assert domain_test["rows"] > 0 and summary["protocols"]["domain"]["train"]["rows"] > 0
 
 
+def test_training_summary_compares_model_with_and_without_rules(trained_cli):
+    summary = json.loads((trained_cli["reports_dir"] / "metrics_phishing.json").read_text(encoding="utf-8"))
+    hybrid = summary["hybrid"]
+    assert hybrid["rows"] == summary["protocols"]["domain"]["test"]["rows"]
+    assert set(hybrid["results"]) == {"model_only", "hybrid", "rules_only"}
+    assert {item["scope"] for item in hybrid["rules"]} == {"url", "text"}
+    # правила лише підвищують оцінку, тож за тих самих порогів повнота не падає, а хибних тривог не меншає
+    model, combined = hybrid["results"]["model_only"], hybrid["results"]["hybrid"]
+    assert combined["recall"] >= model["recall"] and combined["fpr"] >= model["fpr"]
+    assert hybrid["routing"]["hybrid"]["missed_attack_rate"] <= hybrid["routing"]["model_only"]["missed_attack_rate"]
+    assert hybrid["routing"]["hybrid"]["flows"] == hybrid["rows"]
+    fired = hybrid["rule_fired_share"]
+    assert 0 <= fired["legitimate"] <= 1 and 0 <= fired["phishing"] <= 1
+
+
+def test_rule_scores_in_hybrid_evaluation_match_single_url_logic(trained):
+    from app.ml import phishing_rules
+
+    urls = trained["test"]["url"].tolist()[:40]
+    from_frame = phishing_rules.rule_scores_frame(phishing.features_frame(urls))
+    one_by_one = [phishing_rules.url_rule_score(phishing.extract_features(url)) for url in urls]
+    assert from_frame == pytest.approx(one_by_one)
+
+
 def test_check_url_script_prints_verdicts(trained_cli, capsys):
     model = trained_cli["models_dir"] / "phishing_random_forest.joblib"
     code = check_url.main(["--model", str(model), "https://www.gardenxyzq.com/",
@@ -384,6 +408,7 @@ def test_check_url_script_prints_verdicts(trained_cli, capsys):
     assert code == 0
     assert output.count("оцінка") == 2 and "ознаки:" in output
     assert "legitimate" in output and ("phishing" in output or "suspicious" in output)
+    assert output.count("правила:") == 2 and "userinfo_trick" in output  # пояснення: яке правило спрацювало
 
 
 def test_training_can_serve_the_host_only_model(tmp_path):

@@ -23,7 +23,7 @@ import pandas as pd
 import sklearn
 from sklearn.model_selection import train_test_split
 
-from app.ml import phishing, reports, traffic
+from app.ml import phishing, phishing_rules, reports, traffic
 from app.services.decision import Thresholds, routing_metrics
 
 MODEL_TITLES = {
@@ -92,12 +92,60 @@ def evaluate_without_path(run: dict) -> dict | None:
     }
 
 
-def print_table(title: str, results: dict) -> None:
+HYBRID_TITLES = {
+    "model_only": "Лише модель",
+    "hybrid": "Модель + правила",
+    "rules_only": "Лише правила (хоч одне)",
+}
+RULE_FIRED = 1e-9  # «правило спрацювало» = оцінка правил > 0
+
+
+def evaluate_hybrid(run: dict, served_key: str, recommended: dict) -> dict:
+    """Що дають правила поверх моделі. Ті самі тестові URL, ті самі пороги, лише оцінка інша:
+    «модель + правила» = noisy-OR оцінки моделі та оцінки правил (див. phishing_rules.py).
+    Правила не навчаються: їхні ваги задано експертно, тому тестова вибірка для них чесна."""
+    X, y = run["X_test"], run["y_test"]
+    model_scores = run["scores"][served_key]
+    rule_scores = phishing_rules.rule_scores_frame(X)
+    hybrid_scores = np.asarray(phishing_rules.noisy_or(model_scores, rule_scores), dtype=float)
+    thresholds = Thresholds(recommended["low"], recommended["high"])
+    scores = {"model_only": model_scores, "hybrid": hybrid_scores, "rules_only": rule_scores}
+    cutoffs = {"model_only": THRESHOLDS[served_key], "hybrid": THRESHOLDS[served_key], "rules_only": RULE_FIRED}
+
+    def evaluate_subset(mask) -> dict | None:
+        labels = y[mask]
+        if len(labels) == 0 or labels.min() == labels.max():
+            return None
+        return {
+            "rows": int(mask.sum()),
+            "results": {key: traffic.evaluate(labels, scores[key][mask], cutoffs[key]) for key in scores},
+        }
+
+    fired = rule_scores > 0
+    return {
+        "rules": phishing_rules.describe_rules(),
+        "combination": "noisy-OR: 1 - (1 - модель) * (1 - правила)",
+        "rows": int(len(y)),
+        "rule_fired_share": {
+            "legitimate": float(fired[y == 0].mean()) if (y == 0).any() else None,
+            "phishing": float(fired[y == 1].mean()) if (y == 1).any() else None,
+        },
+        "results": {key: traffic.evaluate(y, scores[key], cutoffs[key]) for key in scores},
+        "results_without_path": evaluate_subset(phishing.without_path_mask(X)),
+        "routing": {
+            "model_only": routing_metrics(y, model_scores, thresholds),
+            "hybrid": routing_metrics(y, hybrid_scores, thresholds),
+        },
+    }
+
+
+def print_table(title: str, results: dict, titles: dict | None = None) -> None:
+    titles = titles or MODEL_TITLES
     print(f"\n{title}")
     print(f"{'Модель':<30}{'Precision':>10}{'Recall':>9}{'F1':>8}{'FPR':>8}{'ROC-AUC':>9}")
     for key, result in results.items():
         print(
-            f"{MODEL_TITLES[key]:<30}{result['precision']:>10.3f}{result['recall']:>9.3f}"
+            f"{titles[key]:<30}{result['precision']:>10.3f}{result['recall']:>9.3f}"
             f"{result['f1']:>8.3f}{result['fpr']:>8.3f}{result['roc_auc']:>9.3f}"
         )
 
@@ -131,6 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     importance = phishing.feature_importance(models, variant=args.served_model)
     no_path = evaluate_without_path(primary)
+    hybrid = evaluate_hybrid(primary, SERVED_KEY[args.served_model], recommended)
 
     summary = {
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -159,6 +208,7 @@ def main(argv: list[str] | None = None) -> int:
         },
         "results": primary["results"],
         "results_without_path": no_path,
+        "hybrid": hybrid,
         "served_model": args.served_model,
         "baseline_rule": phishing.baseline_rule(models),
         "recommended_thresholds": recommended,
@@ -203,6 +253,18 @@ def main(argv: list[str] | None = None) -> int:
         )
     else:
         print("\nУ тесті немає URL без шляху з обома класами: порівняння на підмножині неможливе.")
+    print_table(f"Правила поверх моделі «{args.served_model}» (тест: {hybrid['rows']} URL, ті самі пороги)",
+                hybrid["results"], HYBRID_TITLES)
+    if hybrid["results_without_path"]:
+        print_table(f"Правила поверх моделі, лише URL без шляху (тест: {hybrid['results_without_path']['rows']})",
+                    hybrid["results_without_path"]["results"], HYBRID_TITLES)
+    fired = hybrid["rule_fired_share"]
+    if fired["legitimate"] is not None and fired["phishing"] is not None:
+        print(f"Правила спрацювали: на легітимних {fired['legitimate']:.1%}, на фішингових {fired['phishing']:.1%}")
+    for key in ("model_only", "hybrid"):
+        route = hybrid["routing"][key]
+        print(f"Маршрутизація ({HYBRID_TITLES[key].lower()}): автоматично {route['automation_rate']:.1%}, "
+              f"людині {route['manual_intervention_rate']:.1%}, пропущено фішингу {route['missed_attack_rate']:.1%}")
     print(f"\nПравило baseline: {summary['baseline_rule']}")
     print(f"Рекомендовані пороги (low/high): {recommended['low']} / {recommended['high']} ({recommended['source']})")
     print(

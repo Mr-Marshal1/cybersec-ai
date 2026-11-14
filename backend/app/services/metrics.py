@@ -14,8 +14,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 
-from app.models.enums import AlertStatus, BatchStatus, DecisionType, Severity
-from app.schemas.metrics import AlertCounts, FlowMetrics, MetricsSummary, ReviewMetrics, SeverityReview
+from app.models.enums import AlertStatus, BatchStatus, DecisionType, PhishingVerdict, Severity
+from app.schemas.metrics import AlertCounts, CheckMetrics, FlowMetrics, MetricsSummary, ReviewMetrics, SeverityReview
 
 # Від найважливішого до найменш важливого: так зручніше читати таблицю в Swagger і в ПЗ
 SEVERITY_ORDER = [Severity.CRITICAL, Severity.HIGH, Severity.MEDIUM, Severity.LOW]
@@ -47,12 +47,19 @@ def summarize(
     decision_by_severity: Mapping[tuple[str, str], int],
     decision_seconds: Sequence[float],
     batch_counts: Mapping[str, int],
+    check_counts: Mapping[str, int] | None = None,
 ) -> MetricsSummary:
     """Складає підсумок із підрахованих значень.
 
     flow_counts: {True: позначені як аномалія, False: завершені автоматично, None: ще не оцінені}
     decision_by_severity: {(severity, decision): кількість}
+    check_counts: {вердикт перевірки фішингу: кількість}; без нього показники фішингу нульові
     """
+    check_counts = check_counts or {}
+    by_verdict = {verdict.value: check_counts.get(verdict.value, 0) for verdict in PhishingVerdict}
+    checks_total = sum(by_verdict.values())
+    checks_auto = by_verdict[PhishingVerdict.LEGITIMATE.value]
+
     auto = flow_counts.get(False, 0)
     flagged = flow_counts.get(True, 0)
     scored = auto + flagged
@@ -81,6 +88,14 @@ def summarize(
             flagged=flagged,
             automation_rate=ratio(auto, scored),
             manual_intervention_rate=ratio(flagged, scored),
+        ),
+        checks=CheckMetrics(
+            total=checks_total,
+            auto_completed=checks_auto,
+            flagged=checks_total - checks_auto,
+            by_verdict=by_verdict,
+            automation_rate=ratio(checks_auto, checks_total),
+            manual_intervention_rate=ratio(checks_total - checks_auto, checks_total),
         ),
         alerts=AlertCounts(total=sum(by_status.values()), by_status=by_status, by_severity=by_severity),
         review=ReviewMetrics(

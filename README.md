@@ -53,7 +53,7 @@ docker compose run --rm backend python -m app.seed
 |---|---|
 | admin | Усе, включно з керуванням користувачами та журналом аудиту |
 | analyst | Завантаження трафіку, сповіщення, рішення щодо них, метрики |
-| user | Подання URL і листів на перевірку (з наступних кроків) |
+| user | Подання URL і листів на перевірку фішингу та перегляд власних перевірок |
 
 ## AI-модуль виявлення аномалій у трафіку
 
@@ -95,10 +95,55 @@ docker compose run --rm backend python -m app.ml.check_url "https://www.wikipedi
 **Зміщення датасету.** У PhiUSIIL легітимні URL майже завжди «голі» (лише домен, без шляху), а фішингові часто мають шлях.
 Тому ознаки шляху дають моделі шорткат «є шлях = фішинг». Щоб оцінити його вплив, навчаються дві версії Random Forest
 (усі ознаки та лише ознаки хоста), а якість додатково вимірюється на URL без шляху, де є обидва класи.
-Яку модель зберегти для сервісу, задає параметр `--served-model full|host`.
+Яку модель зберегти для сервісу, задає параметр `--served-model full|host`. У сервісі використовується `host`.
+
+Поверх моделі працюють **правила** (`backend/app/ml/phishing_rules.py`): `@` у посиланні, IP замість домену, чужий бренд,
+скорочувач тощо. Оцінка URL = `1 - (1 - модель) * (1 - правила)`, тобто правила лише підвищують підозру, а «безпечним»
+посилання вважає лише модель. Ваги правил задано експертно (не навчено), а внесок правил вимірюється на тестовій вибірці:
+навчання друкує блок «Правила поверх моделі» та зберігає його в `metrics_phishing.json` (ключ `hybrid`).
 
 Результат: `docs/ml/metrics_phishing.json` та графіки `docs/ml/phishing_*.png` (комітяться),
 модель `ml/artifacts/phishing_random_forest.joblib` (не комітиться).
+
+## Перевірка URL і листів на фішинг (API)
+
+Після навчання модель реєструється (запис у БД і рекомендовані пороги для модуля `phishing`):
+
+```powershell
+docker compose run --rm backend python -m app.ml.register_phishing_model
+```
+
+Схема БД отримала нове поле `phishing_checks.details` (пояснення оцінки), тому потрібна міграція:
+
+```powershell
+docker compose run --rm backend alembic revision --autogenerate -m "phishing_checks details"
+docker compose run --rm backend alembic upgrade head
+```
+
+Ендпоінти (доступні будь-якому авторизованому користувачу, зокрема ролі `user`):
+
+| Метод | Шлях | Призначення |
+|---|---|---|
+| POST | `/api/v1/phishing/checks` | `{"url": "..."}` або `{"email_text": "..."}` (рівно одне поле): вердикт із поясненням, `201` |
+| GET | `/api/v1/phishing/checks` | Історія: користувач бачить свої, аналітик і admin усі; фільтр `verdict`, `limit`, `offset` |
+| GET | `/api/v1/phishing/checks/{id}` | Одна перевірка (чужа для звичайного користувача: `404`) |
+
+Вердикт визначає той самий Decision Engine за порогами `detection_thresholds` для модуля `phishing`:
+
+| Оцінка | Вердикт | Що відбувається |
+|---|---|---|
+| < low | `legitimate` | Завершено автоматично, сповіщення немає |
+| low … high | `suspicious` | Сповіщення в спільній черзі (`GET /alerts?module=phishing`), severity medium або high |
+| ≥ high | `phishing` | Критичне сповіщення, `requires_approval`: блокування лише після підтвердження аналітиком |
+
+Для листа оцінюється кожне посилання з тексту (`http://`, `https://`, `www.`; до 20 шт.) і береться найпідозріліше;
+ознаки соціальної інженерії в тексті (терміновість, прохання пароля, погроза блокування тощо; укр. та англ.) підвищують
+оцінку за тим самим правилом. Правила для тексту є евристиками: відкритого датасету листів у проєкті немає, тому їхню
+якість не виміряно. Сторінку за посиланням система не відкриває. Перевірка з командного рядка тією ж логікою:
+
+```powershell
+docker compose run --rm backend python -m app.ml.check_url "http://paypal.com@secure-check.example.top/login"
+```
 
 ## Конвеєр обробки трафіку (Decision Engine)
 
@@ -143,8 +188,9 @@ docker compose run --rm backend python -m app.ml.evaluate_routing
    Можливе лише зі стану `needs_review` і лише один раз (повторне рішення: `409`).
    Для критичних сповіщень (`requires_approval`) коментар обов'язковий (`422`): AI рекомендує, дозвіл дає людина.
 2. `POST /api/v1/alerts/{id}/resolve`: закриття після реагування (`confirmed` або `false_positive` → `resolved`).
-3. `GET /api/v1/metrics/summary`: automation rate, manual intervention rate, **override rate** (частка відхилених
-   аналітиком сповіщень серед усіх рішень, окремо за рівнями severity), середній час до рішення.
+3. `GET /api/v1/metrics/summary`: automation rate, manual intervention rate (для трафіку в блоці `flows`, для перевірок
+   фішингу в блоці `checks`), **override rate** (частка відхилених аналітиком сповіщень серед усіх рішень, окремо за рівнями
+   severity), середній час до рішення.
 4. `GET /api/v1/audit-log` (лише admin): хто, що і коли зробив; фільтри `action`, `entity_type`, `entity_id`, `actor_id`.
 
 Помилки всіх захищених ендпоінтів мають єдиний формат `{code, message, details}`, він описаний у Swagger.

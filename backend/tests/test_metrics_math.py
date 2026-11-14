@@ -92,3 +92,17 @@ def test_override_by_severity_is_ordered_and_complete():
 def test_mean_time_to_decision_is_rounded():
     result = summary(decision_seconds=[10.0, 20.0, 31.0])
     assert result.review.mean_time_to_decision_seconds == pytest.approx(20.3)
+
+
+def test_phishing_checks_default_to_zero_without_counts():
+    checks = summary().checks
+    assert (checks.total, checks.auto_completed, checks.flagged) == (0, 0, 0)
+    assert checks.automation_rate is None and checks.manual_intervention_rate is None
+    assert checks.by_verdict == {"legitimate": 0, "suspicious": 0, "phishing": 0}
+
+
+def test_phishing_check_rates_follow_verdicts():
+    checks = summary(check_counts={"legitimate": 6, "suspicious": 3, "phishing": 1}).checks
+    assert (checks.total, checks.auto_completed, checks.flagged) == (10, 6, 4)
+    assert checks.automation_rate == 0.6 and checks.manual_intervention_rate == 0.4
+    assert checks.by_verdict == {"legitimate": 6, "suspicious": 3, "phishing": 1}

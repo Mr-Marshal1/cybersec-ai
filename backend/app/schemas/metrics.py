@@ -12,6 +12,17 @@ class FlowMetrics(BaseModel):
     manual_intervention_rate: float | None  # flagged / total
 
 
+class CheckMetrics(BaseModel):
+    """Перевірки URL і листів на фішинг (модуль phishing)."""
+
+    total: int
+    auto_completed: int  # вердикт legitimate: завершені автоматично, сповіщення немає
+    flagged: int  # suspicious або phishing: потрапили в чергу аналітика
+    by_verdict: dict[str, int]
+    automation_rate: float | None
+    manual_intervention_rate: float | None
+
+
 class AlertCounts(BaseModel):
     total: int
     by_status: dict[str, int]
@@ -39,6 +50,7 @@ class SeverityReview(BaseModel):
 
 class MetricsSummary(BaseModel):
     flows: FlowMetrics
+    checks: CheckMetrics
     alerts: AlertCounts
     review: ReviewMetrics
     override_by_severity: list[SeverityReview]

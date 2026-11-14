@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-11-08T23:20:10+00:00",
+  "created_at": "2026-11-14T20:27:37+00:00",
   "dataset": {
     "source": "PhiUSIIL Phishing URL Dataset (Prasad & Chandra, 2024), CC BY 4.0",
     "file": "PhiUSIIL_Phishing_URL_Dataset.csv",
@@ -394,6 +394,241 @@
       }
     }
   },
+  "hybrid": {
+    "rules": [
+      {
+        "scope": "url",
+        "name": "userinfo_trick",
+        "weight": 0.6,
+        "description": "У посиланні є символ «@»: браузер ігнорує все до нього, справжній хост стоїть після"
+      },
+      {
+        "scope": "url",
+        "name": "ip_host",
+        "weight": 0.5,
+        "description": "Замість доменного імені використано IP-адресу"
+      },
+      {
+        "scope": "url",
+        "name": "brand_mismatch",
+        "weight": 0.45,
+        "description": "У посиланні названо відомий бренд, але домен належить іншій організації"
+      },
+      {
+        "scope": "url",
+        "name": "keywords_and_subdomains",
+        "weight": 0.35,
+        "description": "Слова на кшталт login/verify/secure та багато піддоменів: так маскують підроблені сторінки входу"
+      },
+      {
+        "scope": "url",
+        "name": "punycode",
+        "weight": 0.3,
+        "description": "Домен у форматі punycode (xn--): можливі символи, схожі на латинські літери"
+      },
+      {
+        "scope": "url",
+        "name": "shortener",
+        "weight": 0.2,
+        "description": "Скорочене посилання приховує справжню адресу"
+      },
+      {
+        "scope": "url",
+        "name": "nonstandard_port",
+        "weight": 0.15,
+        "description": "У посиланні вказано нестандартний порт"
+      },
+      {
+        "scope": "text",
+        "name": "credentials_request",
+        "weight": 0.25,
+        "description": "Прохання ввести або підтвердити пароль, дані картки чи облікового запису"
+      },
+      {
+        "scope": "text",
+        "name": "account_threat",
+        "weight": 0.2,
+        "description": "Погроза блокування облікового запису або картки"
+      },
+      {
+        "scope": "text",
+        "name": "urgency",
+        "weight": 0.15,
+        "description": "Тиск терміновістю"
+      },
+      {
+        "scope": "text",
+        "name": "prize_or_refund",
+        "weight": 0.15,
+        "description": "Обіцянка виграшу, подарунка або повернення коштів"
+      },
+      {
+        "scope": "text",
+        "name": "generic_greeting",
+        "weight": 0.1,
+        "description": "Знеособлене звернення замість імені"
+      }
+    ],
+    "combination": "noisy-OR: 1 - (1 - модель) * (1 - правила)",
+    "rows": 39326,
+    "rule_fired_share": {
+      "legitimate": 7.580926389204761e-05,
+      "phishing": 0.04990729295426453
+    },
+    "results": {
+      "model_only": {
+        "threshold": 0.5,
+        "precision": 0.8047940670109919,
+        "recall": 0.4694839307787392,
+        "f1": 0.5930226884606001,
+        "fpr": 0.05587142748843909,
+        "accuracy": 0.7879011341097493,
+        "roc_auc": 0.7711133748859933,
+        "average_precision": 0.7174478863829671,
+        "confusion_matrix": {
+          "tn": 24908,
+          "fp": 1474,
+          "fn": 6867,
+          "tp": 6077
+        }
+      },
+      "hybrid": {
+        "threshold": 0.5,
+        "precision": 0.8056872037914692,
+        "recall": 0.47280593325092707,
+        "f1": 0.5959104186952289,
+        "fpr": 0.05594723675233113,
+        "accuracy": 0.7889437013680517,
+        "roc_auc": 0.7738077488078313,
+        "average_precision": 0.7218867038360294,
+        "confusion_matrix": {
+          "tn": 24906,
+          "fp": 1476,
+          "fn": 6824,
+          "tp": 6120
+        }
+      },
+      "rules_only": {
+        "threshold": 1e-09,
+        "precision": 0.9969135802469136,
+        "recall": 0.04990729295426453,
+        "f1": 0.09505591524426132,
+        "fpr": 7.580926389204761e-05,
+        "accuracy": 0.6872298225092814,
+        "roc_auc": 0.5249147725595579,
+        "average_precision": 0.36239468726716756,
+        "confusion_matrix": {
+          "tn": 26380,
+          "fp": 2,
+          "fn": 12298,
+          "tp": 646
+        }
+      }
+    },
+    "results_without_path": {
+      "rows": 35091,
+      "results": {
+        "model_only": {
+          "threshold": 0.5,
+          "precision": 0.7141194724592708,
+          "recall": 0.42278103111723503,
+          "f1": 0.5311215290299315,
+          "fpr": 0.05587142748843909,
+          "accuracy": 0.8147388219201505,
+          "roc_auc": 0.7473568385052636,
+          "average_precision": 0.625332767572542,
+          "confusion_matrix": {
+            "tn": 24908,
+            "fp": 1474,
+            "fn": 5027,
+            "tp": 3682
+          }
+        },
+        "hybrid": {
+          "threshold": 0.5,
+          "precision": 0.7141196978500871,
+          "recall": 0.42335514984498795,
+          "f1": 0.5315743944636678,
+          "fpr": 0.05594723675233113,
+          "accuracy": 0.8148243139266479,
+          "roc_auc": 0.7474316880755805,
+          "average_precision": 0.6257357222699778,
+          "confusion_matrix": {
+            "tn": 24906,
+            "fp": 1476,
+            "fn": 5022,
+            "tp": 3687
+          }
+        },
+        "rules_only": {
+          "threshold": 1e-09,
+          "precision": 0.98,
+          "recall": 0.011252727063956827,
+          "f1": 0.02224997161993416,
+          "fpr": 7.580926389204761e-05,
+          "accuracy": 0.7545524493459862,
+          "roc_auc": 0.5055884153765142,
+          "average_precision": 0.2564045689536252,
+          "confusion_matrix": {
+            "tn": 26380,
+            "fp": 2,
+            "fn": 8611,
+            "tp": 98
+          }
+        }
+      }
+    },
+    "routing": {
+      "model_only": {
+        "thresholds": {
+          "low": 0.215,
+          "high": 0.64
+        },
+        "flows": 39326,
+        "zone_counts": {
+          "auto": 7374,
+          "review": 26383,
+          "critical": 5569
+        },
+        "zone_share": {
+          "auto": 0.1875,
+          "review": 0.6709,
+          "critical": 0.1416
+        },
+        "automation_rate": 0.1875,
+        "manual_intervention_rate": 0.8125,
+        "missed_attack_rate": 0.0856,
+        "auto_zone_normal_share": 0.8497,
+        "review_zone_attack_share": 0.2684,
+        "critical_zone_attack_share": 0.8537,
+        "false_alert_share": 0.6296
+      },
+      "hybrid": {
+        "thresholds": {
+          "low": 0.215,
+          "high": 0.64
+        },
+        "flows": 39326,
+        "zone_counts": {
+          "auto": 7368,
+          "review": 26216,
+          "critical": 5742
+        },
+        "zone_share": {
+          "auto": 0.1874,
+          "review": 0.6666,
+          "critical": 0.146
+        },
+        "automation_rate": 0.1874,
+        "manual_intervention_rate": 0.8126,
+        "missed_attack_rate": 0.0852,
+        "auto_zone_normal_share": 0.8503,
+        "review_zone_attack_share": 0.2638,
+        "critical_zone_attack_share": 0.8579,
+        "false_alert_share": 0.6295
+      }
+    }
+  },
   "served_model": "host",
   "baseline_rule": "фішинг, якщо url_length > 24.5",
   "recommended_thresholds": {
@@ -498,5 +733,5 @@
     "trees": 100,
     "test_size": 0.2
   },
-  "training_seconds": 34.2
+  "training_seconds": 33.2
 }

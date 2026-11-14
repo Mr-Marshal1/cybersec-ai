@@ -5,10 +5,11 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import require_analyst_or_admin
-from app.models import Alert, TrafficFlow, User
+from app.models import Alert, PhishingCheck, TrafficFlow, User
 from app.schemas.alerts import AlertDetail, AlertOut, AlertPage, DecisionIn, ResolveIn
 from app.schemas.errors import error_response
 from app.services import review
+from app.services.phishing_scoring import excerpt
 from app.services.workflow import InvalidTransition
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
@@ -36,6 +37,9 @@ def _detail(db: Session, alert: Alert) -> AlertDetail:
     if flow is not None:
         detail.features = flow.features
         detail.src_ip, detail.dst_ip, detail.protocol = flow.src_ip, flow.dst_ip, flow.protocol
+    check = db.get(PhishingCheck, alert.source_check_id) if alert.source_check_id else None
+    if check is not None:
+        detail.url, detail.email_excerpt, detail.check_details = check.url, excerpt(check.email_text), check.details
     return detail
 
 

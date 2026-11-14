@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base, enum_check, score_check
+from app.models.base import Base, JsonType, enum_check, score_check
 from app.models.enums import PhishingInputType, PhishingVerdict
 
 
@@ -30,4 +30,6 @@ class PhishingCheck(Base):
     email_text: Mapped[str | None] = mapped_column(Text)
     phishing_score: Mapped[float | None]
     verdict: Mapped[str | None] = mapped_column(String(16))
+    # Пояснення рішення: оцінки моделі/правил/тексту, використані пороги, спрацьовані правила, оцінки кожного посилання
+    details: Mapped[dict | None] = mapped_column(JsonType)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

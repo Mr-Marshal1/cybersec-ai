@@ -2,14 +2,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import alerts, audit, auth, health, metrics, traffic, users
+from app.api import alerts, audit, auth, health, metrics, phishing, traffic, users
 from app.config import settings
 from app.errors import register_error_handlers
 from app.schemas.errors import error_response
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.4.0",
+    version="0.5.0",
     description="ІС кібербезпеки з AI: виявлення аномалій у мережевому трафіку та фішингових атак.",
 )
 
@@ -43,3 +43,8 @@ app.include_router(health.router, prefix=settings.api_prefix)
 app.include_router(auth.router, prefix=settings.api_prefix)
 for protected_router in (users.router, traffic.router, alerts.router, metrics.router, audit.router):
     app.include_router(protected_router, prefix=settings.api_prefix, responses=PROTECTED_ERRORS)
+
+# Перевірку фішингу може виконати будь-який авторизований користувач, тому відповіді 403 тут немає
+app.include_router(
+    phishing.router, prefix=settings.api_prefix, responses={code: PROTECTED_ERRORS[code] for code in (401, 422)}
+)

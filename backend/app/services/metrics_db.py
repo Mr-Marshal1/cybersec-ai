@@ -2,7 +2,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Alert, AlertDecision, TrafficBatch, TrafficFlow
+from app.models import Alert, AlertDecision, PhishingCheck, TrafficBatch, TrafficFlow
 from app.schemas.metrics import MetricsSummary
 from app.services.metrics import seconds_between, summarize
 
@@ -45,6 +45,11 @@ def collect_summary(db: Session) -> MetricsSummary:
         status: count
         for status, count in db.execute(select(TrafficBatch.status, func.count()).group_by(TrafficBatch.status))
     }
+    check_counts = {
+        verdict: count
+        for verdict, count in db.execute(select(PhishingCheck.verdict, func.count()).group_by(PhishingCheck.verdict))
+        if verdict is not None
+    }
     return summarize(
         flow_counts=flow_counts,
         alert_by_status=alert_by_status,
@@ -53,4 +58,5 @@ def collect_summary(db: Session) -> MetricsSummary:
         decision_by_severity=decision_by_severity,
         decision_seconds=decision_seconds,
         batch_counts=batch_counts,
+        check_counts=check_counts,
     )

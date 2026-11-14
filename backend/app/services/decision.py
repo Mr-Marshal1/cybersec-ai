@@ -71,6 +71,31 @@ def alert_fields(zone: Zone, score: float, thresholds: Thresholds, src_ip: str |
     }
 
 
+# Відповідність зони Decision Engine і вердикту перевірки фішингу (значення PhishingVerdict)
+VERDICT_FOR_ZONE = {Zone.AUTO: "legitimate", Zone.REVIEW: "suspicious", Zone.CRITICAL: "phishing"}
+
+
+def phishing_alert_fields(zone: Zone, score: float, thresholds: Thresholds, domain: str | None = None) -> dict:
+    """Поля сповіщення про підозрілий URL чи лист (зони REVIEW і CRITICAL). Критична дія лише після підтвердження людиною."""
+    if zone == Zone.AUTO:
+        raise ValueError("Для зони AUTO сповіщення не створюється")
+    if zone == Zone.CRITICAL:
+        action = (
+            f"Рекомендація: заблокувати домен {domain} і попередити отримувачів після підтвердження аналітиком"
+            if domain
+            else "Рекомендація: попередити отримувачів листа й заблокувати відправника після підтвердження аналітиком"
+        )
+        return {"severity": "critical", "status": "needs_review", "requires_approval": True,
+                "recommended_action": action}
+    midpoint = (thresholds.low + thresholds.high) / 2
+    return {
+        "severity": "high" if score >= midpoint else "medium",
+        "status": "needs_review",
+        "requires_approval": False,
+        "recommended_action": "Рекомендація: перевірити посилання або лист уручну й ухвалити рішення",
+    }
+
+
 # ---------------------------------------------------------------- метрики маршрутизації
 
 

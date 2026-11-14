@@ -102,3 +102,22 @@ def test_batches_are_counted_by_status(client, db_session, analyst, headers):
     assert client.get(METRICS, headers=headers).json()["batches"] == {
         "queued": 0, "processing": 0, "done": 2, "failed": 1,
     }
+
+
+def test_phishing_checks_are_counted_by_verdict(client, db_session, analyst, headers):
+    from app.models import PhishingCheck
+
+    empty = client.get(METRICS, headers=headers).json()["checks"]
+    assert empty["total"] == 0 and empty["automation_rate"] is None
+
+    for verdict, score in (("legitimate", 0.05), ("legitimate", 0.1), ("suspicious", 0.4), ("phishing", 0.9)):
+        db_session.add(
+            PhishingCheck(created_by=analyst.id, input_type="url", url="http://x.example", phishing_score=score,
+                          verdict=verdict)
+        )
+    db_session.commit()
+
+    checks = client.get(METRICS, headers=headers).json()["checks"]
+    assert checks["total"] == 4 and checks["auto_completed"] == 2 and checks["flagged"] == 2
+    assert checks["automation_rate"] == 0.5 and checks["manual_intervention_rate"] == 0.5
+    assert checks["by_verdict"] == {"legitimate": 2, "suspicious": 1, "phishing": 1}
