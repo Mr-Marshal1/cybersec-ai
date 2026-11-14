@@ -195,6 +195,39 @@ docker compose run --rm backend python -m app.ml.evaluate_routing
 
 Помилки всіх захищених ендпоінтів мають єдиний формат `{code, message, details}`, він описаний у Swagger.
 
+## Пороги Decision Engine (налаштування)
+
+Пороги `low` / `high` для кожного модуля (`traffic`, `phishing`) зберігаються в БД, їх можна змінювати без перезапуску.
+Нові пороги діють одразу: трафік читає їх при створенні завдання, фішинг при кожній перевірці. Уже створені
+сповіщення не перераховуються.
+
+| Метод | Шлях | Хто | Призначення |
+|---|---|---|---|
+| GET | `/api/v1/settings/thresholds` | analyst, admin | Поточні пороги всіх модулів |
+| GET | `/api/v1/settings/thresholds/{module}/preview?low=&high=` | analyst, admin | Як збережені оцінки розподілилися б за зонами (скільки автоматично, скільки до аналітика). Без параметрів показує поточні пороги. Нічого не змінює |
+| PUT | `/api/v1/settings/thresholds/{module}` | admin | `{"low": 0.3, "high": 0.64, "comment": "причина"}`: нові пороги; умова 0 ≤ low < high ≤ 1 |
+
+Кожна зміна пишеться в журнал аудиту (`threshold.update`: старі й нові значення, причина, хто змінив). Команда
+`register_traffic_model` / `register_phishing_model` після повторного навчання знову виставляє рекомендовані пороги.
+
+## Резервне копіювання БД
+
+Скрипти в теці `scripts/` (PowerShell, Docker Compose; БД має бути запущена: `docker compose up -d db`):
+
+```powershell
+# створити копію в backups\cybersec-РРРРММДД-ГГххсс.dump (залишаються останні 10)
+PowerShell -ExecutionPolicy Bypass -File .\scripts\backup-db.ps1
+
+# перевірити, що копію можна відновити, не чіпаючи робочу БД (тимчасова база cybersec_verify)
+PowerShell -ExecutionPolicy Bypass -File .\scripts\restore-db.ps1 -File .\backups\cybersec-РРРРММДД-ГГххсс.dump -VerifyOnly
+
+# відновити робочу БД з копії (ЗАМІНЮЄ дані, просить підтвердження YES, на час відновлення зупиняє backend)
+PowerShell -ExecutionPolicy Bypass -File .\scripts\restore-db.ps1 -File .\backups\cybersec-РРРРММДД-ГГххсс.dump
+```
+
+Копія створюється `pg_dump -Fc` (стиснутий формат), перевіряється `pg_restore --list` і містить версію міграцій Alembic.
+Тека `backups/` не потрапляє в Git: у копії є користувачі, сповіщення й журнал аудиту.
+
 ## Тести backend
 
 ```powershell
