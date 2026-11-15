@@ -56,33 +56,24 @@ function UrlBlock({ item, open }) {
   );
 }
 
-// Вердикт, оцінка та пояснення «чому так». Дані повністю беруться з відповіді API (PhishingCheckOut)
-export default function CheckResult({ check, canOpenAlerts }) {
-  const info = verdictInfo(check.verdict);
+// Пояснення «чому така оцінка»: що перевірено, оцінки моделі й правил, спрацьовані правила, посилання з листа.
+// Використовується і в результаті перевірки, і на сторінці сповіщення. check: { input_type, url, email_excerpt,
+// urls, text_signals, text_score }
+export function Explanation({ check }) {
   const isEmail = check.input_type === "email_text";
   const urls = [...check.urls].sort((a, b) => b.score - a.score);
   const single = !isEmail ? urls[0] : null;
 
   return (
-    <section className="card result" aria-live="polite" aria-label="Результат перевірки">
-      <div className="result-head">
-        <h2 className={`result-verdict tone-${info.tone}`}>{info.label}</h2>
-        <div className="result-score">
-          <span className="muted small">Оцінка ризику</span>
-          <strong>{formatScore(check.phishing_score)}</strong>
-        </div>
-      </div>
-
-      <ScoreBar score={check.phishing_score} thresholds={check.thresholds} />
-
-      {check.advice && <p className={`alert alert-${info.tone}`}>{check.advice}</p>}
-
+    <>
       <h3>Що перевірено</h3>
       {isEmail ? (
         <blockquote className="excerpt">{check.email_excerpt}</blockquote>
       ) : (
         <code className="break">{check.url}</code>
       )}
+
+      {!isEmail && !single && <p className="muted">Докладного пояснення для цього запису немає.</p>}
 
       {single && (
         <>
@@ -118,6 +109,29 @@ export default function CheckResult({ check, canOpenAlerts }) {
           )}
         </>
       )}
+    </>
+  );
+}
+
+// Вердикт, оцінка та пояснення «чому так». Дані повністю беруться з відповіді API (PhishingCheckOut)
+export default function CheckResult({ check, canOpenAlerts }) {
+  const info = verdictInfo(check.verdict);
+
+  return (
+    <section className="card result" aria-live="polite" aria-label="Результат перевірки">
+      <div className="result-head">
+        <h2 className={`result-verdict tone-${info.tone}`}>{info.label}</h2>
+        <div className="result-score">
+          <span className="muted small">Оцінка ризику</span>
+          <strong>{formatScore(check.phishing_score)}</strong>
+        </div>
+      </div>
+
+      <ScoreBar score={check.phishing_score} thresholds={check.thresholds} />
+
+      {check.advice && <p className={`alert alert-${info.tone}`}>{check.advice}</p>}
+
+      <Explanation check={check} />
 
       {check.alert_id != null ? (
         <p className="note">
