@@ -1,29 +1,46 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useAuth } from "./auth/AuthContext.jsx";
+import Layout from "./components/Layout.jsx";
+import ForbiddenPage from "./pages/ForbiddenPage.jsx";
+import { PAGES } from "./pages/index.js";
+import LoginPage from "./pages/LoginPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+import { normalizePath } from "./router/match.js";
+import { Redirect, useLocation } from "./router/Router.jsx";
+import { canAccess, loginUrl, resolveRoute, safeNext } from "./routes.js";
 
-// Перша перевірка зв'язку frontend ↔ backend ↔ БД через контракт API (GET /api/v1/health)
-export default function App() {
-  const [state, setState] = useState({ loading: true });
+const APP_TITLE = "Cybersecurity AI";
 
+function useDocumentTitle(title) {
   useEffect(() => {
-    fetch("/api/v1/health")
-      .then(async (res) => ({ httpStatus: res.status, body: await res.json() }))
-      .then(({ httpStatus, body }) => setState({ loading: false, httpStatus, body }))
-      .catch((error) => setState({ loading: false, error: String(error) }));
-  }, []);
+    document.title = title ? `${title} · ${APP_TITLE}` : APP_TITLE;
+  }, [title]);
+}
 
-  return (
-    <main style={{ fontFamily: "system-ui, sans-serif", maxWidth: 640, margin: "3rem auto" }}>
-      <h1>Cybersecurity AI Platform</h1>
-      <p>Крок 3: перевірка каркаса системи.</p>
-      {state.loading && <p>Перевіряю з'єднання з backend…</p>}
-      {state.error && <p style={{ color: "crimson" }}>Помилка: {state.error}</p>}
-      {state.body && (
-        <ul>
-          <li>HTTP-статус API: {state.httpStatus}</li>
-          <li>Backend: {state.body.status}</li>
-          <li>База даних: {state.body.database}</li>
-        </ul>
-      )}
-    </main>
-  );
+export default function App() {
+  const { status, user } = useAuth();
+  const { pathname, search } = useLocation();
+
+  const onLoginPage = normalizePath(pathname) === "/login";
+  const match = user && !onLoginPage ? resolveRoute(pathname) : null;
+  useDocumentTitle(onLoginPage || !user ? "Вхід" : (match?.route.label ?? "Не знайдено"));
+
+  if (status === "loading") return <p className="splash">Завантаження…</p>;
+
+  if (onLoginPage) {
+    if (user) return <Redirect to={safeNext(new URLSearchParams(search).get("next"))} />;
+    return <LoginPage />;
+  }
+  if (!user) return <Redirect to={loginUrl(pathname, search)} />;
+
+  let content;
+  if (!match) {
+    content = <NotFoundPage />;
+  } else if (!canAccess(match.route, user)) {
+    content = <ForbiddenPage />;
+  } else {
+    const Page = PAGES[match.route.id];
+    content = <Page route={match.route} params={match.params} />;
+  }
+  return <Layout>{content}</Layout>;
 }
