@@ -289,3 +289,34 @@ a.plain:hover { text-decoration: underline; }
   .barrow { grid-template-columns: 1fr auto; }
   .barrow .bartrack { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Адміністрування: пороги, журнал аудиту, користувачі */
+.fields-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 0.4rem; }
+.field-error { display: block; color: var(--danger); font-size: 0.85rem; margin-top: 0.25rem; }
+.threshold-form { margin-top: 1.4rem; padding-top: 0.4rem; border-top: 1px solid var(--border); }
+.threshold-form .field input { max-width: 220px; }
+.preview { margin-top: 1rem; }
+table.zones td:first-child { white-space: nowrap; }
+table.zones tr.total td { font-weight: 600; border-top: 2px solid var(--border); }
+.raw { margin-top: 0.3rem; }
+.raw summary { cursor: pointer; color: var(--primary); font-size: 0.85rem; }
+.raw pre { margin: 0.4rem 0 0; padding: 0.6rem 0.8rem; background: #f6f7fb; border-radius: 6px; font-size: 0.8rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+.users tr.inactive td { color: var(--muted); }
+.small-btn { padding: 0.2rem 0.6rem; font-size: 0.82rem; }
+select:disabled, .btn:disabled { cursor: not-allowed; }
+.fields-row .field { align-content: start; }
+.threshold-form .field textarea { min-height: 4rem; }
+.field select, .users select {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.users select { width: auto; padding: 0.3rem 0.45rem; font-size: 0.9rem; }
+.field select:focus, .users select:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.users select:disabled { background: #f3f5f9; color: var(--muted); }
+.users .chip { margin-left: 0.4rem; }
+.users td { vertical-align: middle; }

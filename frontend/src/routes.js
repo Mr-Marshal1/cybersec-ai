@@ -40,7 +40,7 @@ export const ROUTES = [
     description: "Завантаження файлу з мережевим трафіком",
     roles: STAFF,
     nav: true,
-    part: "12.5",
+    part: "12.5б",
   },
   {
     id: "thresholds",
@@ -49,7 +49,7 @@ export const ROUTES = [
     description: "Пороги Decision Engine та їх вплив",
     roles: STAFF,
     nav: true,
-    part: "12.5",
+    part: "12.5а",
   },
   {
     id: "audit",
@@ -58,7 +58,7 @@ export const ROUTES = [
     description: "Хто і що змінював у системі",
     roles: [ROLES.ADMIN],
     nav: true,
-    part: "12.5",
+    part: "12.5а",
   },
   {
     id: "users",
@@ -67,7 +67,7 @@ export const ROUTES = [
     description: "Облікові записи та ролі",
     roles: [ROLES.ADMIN],
     nav: true,
-    part: "12.5",
+    part: "12.5а",
   },
 ];
 
