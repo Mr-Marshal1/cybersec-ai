@@ -55,13 +55,19 @@ function toApiError(status, data) {
 }
 
 /**
- * Запит до API. Повертає розібране JSON-тіло (або null для порожньої відповіді).
- * Опції: method, body (JSON), form (application/x-www-form-urlencoded), query, auth (за замовчуванням true), signal.
+ * Запит до API з підсумком { data, status }. Опції: method, body (JSON), form (application/x-www-form-urlencoded),
+ * multipart (FormData: заголовок Content-Type виставляє браузер разом із межею частин), headers (додаткові заголовки),
+ * query, auth (за замовчуванням true), signal.
  */
-export async function apiRequest(path, { method = "GET", body, form, query, auth = true, signal } = {}) {
-  const headers = { Accept: "application/json" };
+export async function apiRequestFull(
+  path,
+  { method = "GET", body, form, multipart, headers: extraHeaders, query, auth = true, signal } = {},
+) {
+  const headers = { Accept: "application/json", ...extraHeaders };
   let payload;
-  if (form) {
+  if (multipart) {
+    payload = multipart;
+  } else if (form) {
     headers["Content-Type"] = "application/x-www-form-urlencoded";
     payload = new URLSearchParams(form).toString();
   } else if (body !== undefined) {
@@ -86,9 +92,14 @@ export async function apiRequest(path, { method = "GET", body, form, query, auth
   }
 
   const data = await readJson(response);
-  if (response.ok) return data;
+  if (response.ok) return { data, status: response.status };
 
   const error = toApiError(response.status, data);
   if (response.status === 401 && auth && unauthorizedHandler) unauthorizedHandler(error);
   throw error;
+}
+
+// Те саме, але повертає лише розібране JSON-тіло (або null для порожньої відповіді)
+export async function apiRequest(path, options) {
+  return (await apiRequestFull(path, options)).data;
 }

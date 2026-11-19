@@ -320,3 +320,12 @@ select:disabled, .btn:disabled { cursor: not-allowed; }
 .users select:disabled { background: #f3f5f9; color: var(--muted); }
 .users .chip { margin-left: 0.4rem; }
 .users td { vertical-align: middle; }
+
+/* Аналіз трафіку */
+.step-failed { color: var(--danger); background: var(--danger-bg); font-weight: 600; }
+.step-failed .step-dot { background: var(--danger); border-color: var(--danger); }
+.link-btn { background: none; border: none; padding: 0.1rem 0.3rem; color: var(--primary); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; border-radius: 4px; }
+.link-btn:hover { color: var(--primary-dark); }
+.link-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.field input[type="file"] { padding: 0.45rem; background: #fff; max-width: 100%; }
+.batches td { vertical-align: middle; }

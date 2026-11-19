@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { clearToken, saveToken } from "../auth/storage.js";
-import { ApiError, apiRequest, buildUrl, setUnauthorizedHandler } from "./client.js";
+import { ApiError, apiRequest, apiRequestFull, buildUrl, setUnauthorizedHandler } from "./client.js";
 
 const realFetch = globalThis.fetch;
 let calls;
@@ -140,4 +140,24 @@ test("403 не завершує сесію", async () => {
   mockFetch(() => json(403, { code: "forbidden", message: "Недостатньо прав", details: null }));
   await assert.rejects(apiRequest("/audit-log"), (error) => error.status === 403);
   assert.equal(called, false);
+});
+
+test("multipart: FormData надсилається як є, без ручного Content-Type (межу частин виставляє браузер); додаткові заголовки передаються", async () => {
+  mockFetch(() => json(202, { id: 7 }));
+  const form = new FormData();
+  form.append("file", new Blob(["a,b\n1,2\n"], { type: "text/csv" }), "flows.csv");
+  const data = await apiRequest("/traffic/batches", { method: "POST", multipart: form, headers: { "Idempotency-Key": "key-1" } });
+  assert.deepEqual(data, { id: 7 });
+  const { init } = calls[0];
+  assert.equal(init.body, form);
+  assert.equal(init.headers["Idempotency-Key"], "key-1");
+  assert.equal("Content-Type" in init.headers, false);
+  assert.equal(init.headers.Accept, "application/json");
+});
+
+test("apiRequestFull повертає разом із даними код успішної відповіді (202 нове завдання, 200 наявне)", async () => {
+  mockFetch(() => json(202, { id: 1 }));
+  assert.deepEqual(await apiRequestFull("/x", { method: "POST" }), { data: { id: 1 }, status: 202 });
+  mockFetch(() => json(200, { id: 1 }));
+  assert.equal((await apiRequestFull("/x", { method: "POST" })).status, 200);
 });
